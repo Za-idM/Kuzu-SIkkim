@@ -630,46 +630,34 @@ document.addEventListener('DOMContentLoaded', function() {
 <span class="text-base sm:text-lg md:text-xl lg:text-2xl gradient-text">Kuzu Sikkim</span>
 </a>
 <!-- Modern Capsule Navigation -->
-<div class="nav-desktop hidden md:flex items-center bg-gray-100/80 dark:bg-slate-800/80 px-8 py-2 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container rounded-2xl">
-<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="home" href="index.html">
+<div class="nav-desktop hidden md:flex items-center gap-1 bg-gray-100/90 dark:bg-slate-800/90 px-3 py-1.5 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container rounded-full flex-nowrap">
+<a class="nav-pill px-3.5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden" data-page="home" href="index.html">
 <span class="relative z-10">Home</span>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="monasteries" href="monasteries.html">
+<a class="nav-pill px-3.5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden" data-page="monasteries" href="monasteries.html">
 <span class="relative z-10">Monasteries</span>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="gallery" href="galary.html">
+<a class="nav-pill px-3.5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden" data-page="gallery" href="galary.html">
 <span class="relative z-10">Gallery</span>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="tourbooking" href="tourbooking.html">
+<a class="nav-pill px-3.5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden" data-page="tourbooking" href="tourbooking.html">
 <span class="relative z-10">Book Tour</span>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="donation" href="donation.html">
+<a class="nav-pill px-3.5 py-2 rounded-full font-medium transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden" data-page="donation" href="donation.html">
 <span class="relative z-10">Donate</span>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden text-amber-600 dark:text-amber-400 flex items-center gap-1.5" data-page="3dmodels" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="View Teammate's 3D Models">
+<a class="nav-pill px-3.5 py-2 rounded-full font-semibold transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden text-amber-600 dark:text-amber-400 flex items-center gap-1.5" data-page="3dmodels" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="View 3D Models">
 <i class="fas fa-cube text-xs"></i>
 <span class="relative z-10 font-bold">3D Models</span>
 <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
 </a>
-<a class="nav-pill px-4 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5" data-page="monastery-ai" href="https://monastery-ai.vercel.app/" target="_blank" rel="noopener noreferrer" title="Explore Monastery AI Guide">
+<a class="nav-pill px-3.5 py-2 rounded-full font-semibold transition-all duration-300 text-xs sm:text-sm hover:scale-105 transform relative overflow-hidden text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5" data-page="monastery-ai" href="https://monastery-ai.vercel.app/" target="_blank" rel="noopener noreferrer" title="Explore Monastery AI Guide">
 <i class="fas fa-robot text-xs"></i>
 <span class="relative z-10 font-bold">Monastery AI</span>
 <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
 </a>
 </div>
 <div class="flex items-center">
-<!-- Monastery AI Button in Header -->
-<a class="hidden xl:inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-300 mr-3 text-sm" href="https://monastery-ai.vercel.app/" target="_blank" rel="noopener noreferrer" title="Ask Monastery AI Assistant">
-<i class="fas fa-robot"></i>
-<span class="">Monastery AI</span>
-<i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
-</a>
-<!-- View 3D Models Button in Header -->
-<a class="hidden lg:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-orange-500/30 hover:scale-105 transition-all duration-300 mr-3 text-sm" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="Explore Interactive 3D Models">
-<i class="fas fa-cube"></i>
-<span class="">View 3D Models</span>
-<i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
-</a>
 <!-- Theme Toggle -->
 <button class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-slate-700 rounded-lg text-sm p-2.5 mr-4 transition-all duration-300" id="theme-toggle" type="button">
 <svg class="hidden w-5 h-5" fill="currentColor" id="theme-toggle-dark-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">

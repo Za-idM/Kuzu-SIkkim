@@ -140,6 +140,33 @@ html.dark {
 }
 
 /* ==========================================================================
+   Modern Capsule Navigation Bar & Pills
+   ========================================================================== */
+
+.nav-desktop {
+  font-family: 'Inter', sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+.nav-pill {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 0.825rem !important;
+  line-height: 1.25rem !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+.nav-pill span {
+  white-space: nowrap !important;
+  display: inline-block !important;
+}
+
+/* ==========================================================================
    Stitch Glassmorphism & UI Components
    ========================================================================== */
 
