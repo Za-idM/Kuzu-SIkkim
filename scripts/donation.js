@@ -123,7 +123,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Theme management - synced with central theme system
     function initializeTheme() {
         // Use the same multi-key approach as the central theme system
-        const savedTheme = localStorage.getItem('color-theme') || 
+        const savedTheme = localStorage.getItem('kuzu-sikkim-theme') ||
+                          localStorage.getItem('color-theme') || 
                           localStorage.getItem('monastery360-theme') || 
                           localStorage.getItem('theme') || 
                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -170,6 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Store with all possible keys for consistency across all pages (same as central theme system)
+        localStorage.setItem('kuzu-sikkim-theme', newTheme);
         localStorage.setItem('color-theme', newTheme);
         localStorage.setItem('monastery360-theme', newTheme);
         localStorage.setItem('theme', newTheme);

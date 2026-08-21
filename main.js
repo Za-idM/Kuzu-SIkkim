@@ -1,10 +1,23 @@
-// Main JavaScript File for Monastery360 Project
-// This file consolidates all JavaScript functionality from the website
+// Main JavaScript File for Kuzu Sikkim Project
+// A digital heritage platform to preserve and promote the monasteries of Sikkim
+
+// Global configuration for teammate's 3D models portal
+// Can be customized via localStorage or directly here
+window.TEAMMATE_3D_MODELS_URL = localStorage.getItem('kuzu-teammate-3d-url') || '3D%20TOUR/INDEX.HTML';
+
+// Helper function to handle redirection to teammate's 3D models website
+window.handle3DModelsClick = function(e) {
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+    const targetUrl = window.TEAMMATE_3D_MODELS_URL || '3D%20TOUR/INDEX.HTML';
+    // Open in new tab for seamless user experience
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+};
 
 // ========================
 // Theme Management System
 // ========================
-
 
 class ThemeManager {
     constructor() {
@@ -19,7 +32,9 @@ class ThemeManager {
     }
 
     getStoredTheme() {
-        return localStorage.getItem('monastery360-theme');
+        return localStorage.getItem('kuzu-sikkim-theme') || 
+               localStorage.getItem('monastery360-theme') ||
+               localStorage.getItem('color-theme');
     }
 
     getSystemTheme() {
@@ -37,6 +52,7 @@ class ThemeManager {
             document.documentElement.classList.remove('dark');
         }
         
+        localStorage.setItem('kuzu-sikkim-theme', theme);
         localStorage.setItem('monastery360-theme', theme);
         localStorage.setItem('color-theme', theme); // for compatibility
         this.updateToggleButton();
@@ -504,7 +520,7 @@ class NavigationManager {
 // Main Application Class
 // ========================
 
-class Monastery360App {
+class KuzuSikkimApp {
     constructor() {
         this.themeManager = null;
         this.authManager = null;
@@ -525,9 +541,12 @@ class Monastery360App {
         this.formManager = new FormManager();
         this.navigationManager = new NavigationManager();
 
-        console.log('Monastery360 App initialized successfully');
+        console.log('Kuzu Sikkim App initialized successfully');
     }
 }
+
+// Alias for backward compatibility
+class Monastery360App extends KuzuSikkimApp {}
 
 // ========================
 // Application Initialization
@@ -536,8 +555,9 @@ class Monastery360App {
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize theme early for better UX
-    if (localStorage.getItem('color-theme') === 'dark' || 
-        (!('color-theme' in localStorage) && 
+    if (localStorage.getItem('kuzu-sikkim-theme') === 'dark' ||
+        localStorage.getItem('color-theme') === 'dark' || 
+        (!('color-theme' in localStorage) && !('kuzu-sikkim-theme' in localStorage) && 
          window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
     } else {
@@ -545,22 +565,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initialize main application
-    window.monastery360App = new Monastery360App();
-    window.monastery360App.init();
+    window.kuzuSikkimApp = new KuzuSikkimApp();
+    window.kuzuSikkimApp.init();
+    window.monastery360App = window.kuzuSikkimApp;
 });
 
 // Also initialize immediately if DOM is already loaded
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-        if (!window.monastery360App) {
-            window.monastery360App = new Monastery360App();
-            window.monastery360App.init();
+        if (!window.kuzuSikkimApp) {
+            window.kuzuSikkimApp = new KuzuSikkimApp();
+            window.kuzuSikkimApp.init();
+            window.monastery360App = window.kuzuSikkimApp;
         }
     });
 } else {
-    if (!window.monastery360App) {
-        window.monastery360App = new Monastery360App();
-        window.monastery360App.init();
+    if (!window.kuzuSikkimApp) {
+        window.kuzuSikkimApp = new KuzuSikkimApp();
+        window.kuzuSikkimApp.init();
+        window.monastery360App = window.kuzuSikkimApp;
     }
 }
 
@@ -568,14 +591,17 @@ if (document.readyState === 'loading') {
 // Global Utility Functions
 // ========================
 
-// Global functions for backward compatibility
-window.monastery360 = {
-    toggleTheme: () => window.monastery360App?.themeManager?.toggleTheme(),
-    login: (username) => window.monastery360App?.authManager?.login(username),
-    logout: () => window.monastery360App?.authManager?.logout(),
-    closeLightbox: () => window.monastery360App?.lightboxManager?.closeLightbox(),
-    closeTourModal: () => window.monastery360App?.tourModalManager?.closeTourModal()
+window.kuzuSikkim = {
+    toggleTheme: () => window.kuzuSikkimApp?.themeManager?.toggleTheme(),
+    login: (username) => window.kuzuSikkimApp?.authManager?.login(username),
+    logout: () => window.kuzuSikkimApp?.authManager?.logout(),
+    closeLightbox: () => window.kuzuSikkimApp?.lightboxManager?.closeLightbox(),
+    closeTourModal: () => window.kuzuSikkimApp?.tourModalManager?.closeTourModal(),
+    view3DModels: (e) => window.handle3DModelsClick(e)
 };
+
+// Global functions for backward compatibility
+window.monastery360 = window.kuzuSikkim;
 
 // ========================
 // Signup Page Functionality

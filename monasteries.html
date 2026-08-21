@@ -1,23 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monasteries of Sikkim | Monastery360</title>
+  <title>Monasteries of Sikkim | Kuzu Sikkim</title>
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('kuzu-sikkim-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="src/logo.png" type="image/x-icon">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="theme.css?v=2.1">
   <script>
     tailwind.config = {
       darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              DEFAULT: '#0b1326',
+              dim: '#0b1326',
+              bright: '#31394d',
+              lowest: '#060e20',
+              low: '#131b2e',
+              container: '#171f33',
+              high: '#222a3d',
+              highest: '#2d3449',
+            },
+            'on-surface': '#dae2fd',
+            'on-surface-variant': '#d8c3ad',
+            primary: {
+              DEFAULT: '#ffc174',
+              container: '#f59e0b',
+              dim: '#ffb95f',
+            },
+            'on-primary': '#472a00',
+            'on-primary-container': '#613b00',
+            secondary: {
+              DEFAULT: '#ffb3ad',
+              container: '#a40217',
+            },
+            tertiary: {
+              DEFAULT: '#8fd5ff',
+              container: '#1abdff',
+            },
+            'accent-amber': '#f59e0b',
+            'accent-red': '#ef4444',
+            'accent-orange': '#f97316',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
     }
   </script>
   
   <script>
     // Theme initialization - synced with central theme system
-    const savedTheme = localStorage.getItem('color-theme') || 
+    const savedTheme = localStorage.getItem('kuzu-sikkim-theme') ||
+                      localStorage.getItem('color-theme') || 
                       localStorage.getItem('monastery360-theme') || 
                       localStorage.getItem('theme') || 
                       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -865,49 +917,72 @@ html.dark .nav-pill.active-page {
             alt="Logo"
             class="w-6 h-6 sm:w-8 sm:h-8 object-contain"
           />
-          <span class="text-base sm:text-lg md:text-xl lg:text-2xl gradient-text">Monastery360</span>
+          <span class="text-base sm:text-lg md:text-xl lg:text-2xl gradient-text">Kuzu Sikkim</span>
         </a>
 
         <!-- Modern Capsule Navigation -->
-        <div class="nav-desktop hidden md:flex items-center bg-gray-100/80 dark:bg-slate-800/80 rounded-full px-12 py-2 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container">
+        <div class="nav-desktop hidden md:flex items-center bg-gray-100/80 dark:bg-slate-800/80 rounded-full px-8 py-2 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container">
           <a
             href="index.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
+            class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
             data-page="home"
           >
             <span class="relative z-10">Home</span>
           </a>
           <a
             href="monasteries.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
+            class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden active-page"
             data-page="monasteries"
           >
-            <span class="relative z-10">Monastery</span>
+            <span class="relative z-10">Monasteries</span>
           </a>
           <a
             href="galary.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
+            class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
             data-page="gallery"
           >
             <span class="relative z-10">Gallery</span>
           </a>
           <a
             href="tourbooking.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
+            class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
             data-page="tourbooking"
           >
             <span class="relative z-10">Book Tour</span>
           </a>
           <a
             href="donation.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
+            class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
             data-page="donation"
           >
             <span class="relative z-10">Donate</span>
           </a>
+          <a
+            href="3D%20TOUR/INDEX.HTML"
+            onclick="handle3DModelsClick(event)"
+            class="nav-pill px-4 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden text-amber-600 dark:text-amber-400 flex items-center gap-1.5"
+            data-page="3dmodels"
+            title="View Teammate's 3D Models"
+          >
+            <i class="fas fa-cube text-xs"></i>
+            <span class="relative z-10 font-bold">3D Models</span>
+            <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+          </a>
         </div>
 
         <div class="flex items-center">
+          <!-- View 3D Models Button in Header -->
+          <a
+            href="3D%20TOUR/INDEX.HTML"
+            onclick="handle3DModelsClick(event)"
+            class="hidden lg:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-orange-500/30 hover:scale-105 transition-all duration-300 mr-3 text-sm"
+            title="Explore Interactive 3D Models"
+          >
+            <i class="fas fa-cube"></i>
+            <span>View 3D Models</span>
+            <i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
+          </a>
+
           <!-- Theme Toggle -->
           <button
             id="theme-toggle"
@@ -984,14 +1059,14 @@ html.dark .nav-pill.active-page {
           </a>
           <a
             href="monasteries.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
+            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden active-page"
             data-page="monasteries"
           >
-            <span class="relative z-10">Monastery</span>
+            <span class="relative z-10">Monasteries</span>
           </a>
           <a
             href="galary.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden active-page"
+            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
             data-page="gallery"
           >
             <span class="relative z-10">Gallery</span>
@@ -1009,6 +1084,16 @@ html.dark .nav-pill.active-page {
             data-page="donation"
           >
             <span class="relative z-10">Donate</span>
+          </a>
+          <a
+            href="3D%20TOUR/INDEX.HTML"
+            onclick="handle3DModelsClick(event)"
+            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden text-amber-500 font-bold bg-amber-500/10 border border-amber-500/30"
+            data-page="3dmodels"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-2">
+              <i class="fas fa-cube"></i> View 3D Models <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+            </span>
           </a>
           <a
             href="login.html"
@@ -1422,16 +1507,16 @@ html.dark .nav-pill.active-page {
           <!-- Brand Section -->
           <div class="md:col-span-2 lg:col-span-1">
             <div class="flex items-center space-x-2 mb-3">
-              <img src="src/logo.png" alt="M360 logo" class="w-8 h-8 rounded-lg shadow-lg">
+              <img src="src/logo.png" alt="Kuzu Sikkim logo" class="w-8 h-8 rounded-lg shadow-lg">
               <div>
                 <h3 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  <a href="index.html" class="hover:from-blue-200 hover:to-purple-200 transition-all duration-300">Monastery360</a>
+                  <a href="index.html" class="hover:from-blue-200 hover:to-purple-200 transition-all duration-300">Kuzu Sikkim</a>
                 </h3>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Digital Heritage</p>
+                <p class="text-xs text-amber-400 uppercase tracking-wide">Digital Heritage & 3D</p>
               </div>
             </div>
             <p class="text-gray-400 text-sm leading-relaxed mb-4">
-              Preserving Sikkim's spiritual heritage through immersive digital experiences.
+              Preserving and showcasing Sikkim's sacred spiritual heritage through immersive 360° virtual tours and 3D architectural models.
             </p>
             
             <!-- Social Links -->
@@ -1445,7 +1530,7 @@ html.dark .nav-pill.active-page {
               <a href="https://x.com" target="_blank" class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-all duration-300 group">
                 <i class="fa-brands fa-x-twitter text-gray-400 group-hover:text-white text-sm"></i>
               </a>
-              <a href="https://github.com/Sougata2006/SIH-Demo-2" target="_blank" class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-800 transition-all duration-300 group">
+              <a href="https://github.com/Sougata2006/Monastery-360" target="_blank" class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-800 transition-all duration-300 group">
                 <i class="fa-brands fa-github text-gray-400 group-hover:text-white text-sm"></i>
               </a>
             </div>
@@ -1462,6 +1547,10 @@ html.dark .nav-pill.active-page {
               <a href="monasteries.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
                 <i class="fa-solid fa-landmark text-yellow-400 group-hover:text-yellow-300 text-xs"></i>
                 <span>Monasteries</span>
+              </a>
+              <a href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" class="flex items-center space-x-2 text-amber-400 hover:text-amber-300 hover:translate-x-1 transition-all duration-300 group text-sm font-medium">
+                <i class="fa-solid fa-cube text-amber-400 group-hover:text-amber-300 text-xs"></i>
+                <span>View 3D Models ↗</span>
               </a>
               <a href="galary.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
                 <i class="fa-solid fa-image text-green-400 group-hover:text-green-300 text-xs"></i>
@@ -1483,20 +1572,20 @@ html.dark .nav-pill.active-page {
             <h4 class="text-base font-semibold mb-3 text-white">Features</h4>
             <div class="space-y-2">
               <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-clock text-blue-400 text-xs"></i>
-                <span>24/7 Access</span>
+                <i class="fa-solid fa-cube text-amber-400 text-xs"></i>
+                <span>3D Architectural Models</span>
+              </div>
+              <div class="flex items-center space-x-2 text-gray-400 text-sm">
+                <i class="fa-solid fa-vr-cardboard text-cyan-400 text-xs"></i>
+                <span>360° Virtual Tours</span>
               </div>
               <div class="flex items-center space-x-2 text-gray-400 text-sm">
                 <i class="fa-solid fa-globe text-green-400 text-xs"></i>
-                <span>Worldwide</span>
+                <span>Cultural Archives</span>
               </div>
               <div class="flex items-center space-x-2 text-gray-400 text-sm">
                 <i class="fa-solid fa-shield-halved text-purple-400 text-xs"></i>
                 <span>Heritage Preservation</span>
-              </div>
-              <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-mobile-screen text-yellow-400 text-xs"></i>
-                <span>Mobile Optimized</span>
               </div>
             </div>
           </div>
@@ -1505,23 +1594,23 @@ html.dark .nav-pill.active-page {
           <div>
             <h4 class="text-base font-semibold mb-3 text-white">Contact</h4>
             <div class="space-y-2">
-              <a href="mailto:Monastery360@email.com" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
+              <a href="mailto:contact@kuzusikkim.org" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
                 <div class="w-6 h-6 bg-blue-600/20 rounded flex items-center justify-center group-hover:bg-blue-600/40">
                   <i class="fa-solid fa-envelope text-blue-400 text-xs"></i>
                 </div>
-                <span>Email Us</span>
+                <span>contact@kuzusikkim.org</span>
               </a>
-              <a href="tel:+12345678900" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
+              <a href="tel:+919876543210" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
                 <div class="w-6 h-6 bg-green-600/20 rounded flex items-center justify-center group-hover:bg-green-600/40">
                   <i class="fa-solid fa-phone text-green-400 text-xs"></i>
                 </div>
-                <span>+12345678900</span>
+                <span>+91 98765 43210</span>
               </a>
-              <a href="https://www.google.com/maps/place/India" target="_blank" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
+              <a href="https://www.google.com/maps/place/Sikkim" target="_blank" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
                 <div class="w-6 h-6 bg-red-600/20 rounded flex items-center justify-center group-hover:bg-red-600/40">
                   <i class="fa-solid fa-location-dot text-red-400 text-xs"></i>
                 </div>
-                <span>Sikkim, India</span>
+                <span>Gangtok, Sikkim, India</span>
               </a>
             </div>
           </div>
@@ -1531,13 +1620,13 @@ html.dark .nav-pill.active-page {
         <div class="border-t border-gray-700/50 pt-4">
           <div class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
             <div class="text-gray-400 text-xs text-center md:text-left">
-              <span>&copy; <span id="currentYear"></span> 2025 Monastery360. All rights reserved.</span>
+              <span>&copy; <span id="currentYear"></span> 2025 Kuzu Sikkim. All rights reserved.</span>
             </div>
             <div class="flex items-center space-x-4 text-xs">
               <a href="license.html" class="text-gray-400 hover:text-white transition-colors duration-300">License</a>
               <a href="term.html" class="text-gray-400 hover:text-white transition-colors duration-300">Terms</a>
               <span class="text-gray-600">•</span>
-              <span class="text-gray-500">Made with ❤️</span>
+              <span class="text-gray-500">Made with ❤️ for Sikkim</span>
             </div>
           </div>
         </div>

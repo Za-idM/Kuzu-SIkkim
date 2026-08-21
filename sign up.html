@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="src/logo.png" type="image/x-icon">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="theme.css?v=2.1">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <title>Sign Up — Monastery360</title>
+  <title>Sign Up — Kuzu Sikkim</title>
   <script>
     // Apply theme immediately to prevent flash
     (function() {
-      const savedTheme = localStorage.getItem('color-theme') || 
+      const savedTheme = localStorage.getItem('kuzu-sikkim-theme') ||
+                        localStorage.getItem('color-theme') || 
                         localStorage.getItem('monastery360-theme') || 
-                        localStorage.getItem('theme') || 
-                        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                        localStorage.getItem('theme') || 'dark';
       
       document.documentElement.setAttribute('data-theme', savedTheme);
       
@@ -856,9 +856,9 @@
     <div class="signup-card">
       <div class="header">
         <div class="logo">
-          <img src="src/logo.png" alt="Monastery360 Logo" />
+          <img src="src/logo.png" alt="Kuzu Sikkim Logo" />
         </div>
-        <h1 class="title">Join Monastery360</h1>
+        <h1 class="title">Join Kuzu Sikkim</h1>
         <p class="subtitle">Create your account to explore Sikkim's sacred heritage</p>
       </div>
 
@@ -1102,7 +1102,7 @@
         <i class="fas fa-check"></i>
       </div>
       <h3 class="modal-title">Account Created!</h3>
-      <p class="modal-message">Welcome to Monastery360! Your account has been successfully created.</p>
+      <p class="modal-message">Welcome to Kuzu Sikkim! Your account has been successfully created.</p>
       <button id="modalClose" class="modal-button">Get Started</button>
     </div>
   </div>

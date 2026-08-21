@@ -1,78 +1,323 @@
-/* Theme Toggle Styles for Monastery360 */
+/* ==========================================================================
+   Stitch Design System — Sacred Digital Heritage & Glacier Glassmorphism
+   Brand: Kuzu Sikkim
+   Personality: Spiritual, Reverent, Tech-Forward (Cultural-Tech Fusion)
+   ========================================================================== */
+
 :root {
-  /* Light theme colors */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --border: rgba(0, 0, 0, 0.1);
-  --shadow: rgba(0, 0, 0, 0.1);
+  /* Stitch Color Tokens — Light Mode Base */
+  --surface: #f8fafc;
+  --surface-dim: #f1f5f9;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8fafc;
+  --surface-container: #ffffff;
+  --surface-container-high: #f1f5f9;
+  --surface-container-highest: #e2e8f0;
+  --on-surface: #0f172a;
+  --on-surface-variant: #475569;
+  --outline: #94a3b8;
+  --outline-variant: #cbd5e1;
+  
+  /* Primary Spiritual Accents */
+  --primary: #d97706;
+  --primary-container: #f59e0b;
+  --on-primary: #ffffff;
+  --on-primary-container: #78350f;
+  
+  /* Secondary & Tertiary */
+  --secondary: #ef4444;
+  --secondary-container: #fee2e2;
+  --tertiary: #0284c7;
+  --tertiary-container: #e0f2fe;
+  
+  /* Status & Accents */
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-orange: #f97316;
+  --status-success: #10b981;
+  --status-info: #3b82f6;
+  
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-luminous: rgba(245, 158, 11, 0.25);
+  --glass-blur: 16px;
+  --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+  --glow-primary: 0 4px 20px rgba(245, 158, 11, 0.25);
+  --glow-accent: 0 4px 25px rgba(239, 68, 68, 0.25);
+
+  /* Legacy compatibility aliases */
+  --bg-primary: var(--surface);
+  --bg-secondary: var(--surface-container-high);
+  --bg-card: var(--surface-container);
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-muted: var(--outline);
+  --accent: var(--accent-amber);
+  --accent-hover: var(--accent-orange);
+  --border: var(--glass-border);
+  --shadow: var(--glass-shadow);
 }
 
-[data-theme="dark"] {
-  /* Dark theme colors */
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #334155;
-  --text-primary: #e5e7eb;
-  --text-secondary: #d1d5db;
-  --text-muted: #94a3b8;
-  --accent: #f59e0b;
-  --accent-hover: #f97316;
-  --border: rgba(255, 255, 255, 0.1);
-  --shadow: rgba(0, 0, 0, 0.3);
+[data-theme="dark"],
+html.dark {
+  /* Stitch Color Tokens — Dark Mode (Sacred Midnight Navy) */
+  --surface: #0b1326;
+  --surface-dim: #0b1326;
+  --surface-bright: #31394d;
+  --surface-container-lowest: #060e20;
+  --surface-container-low: #131b2e;
+  --surface-container: #171f33;
+  --surface-container-high: #222a3d;
+  --surface-container-highest: #2d3449;
+  --on-surface: #dae2fd;
+  --on-surface-variant: #d8c3ad;
+  --outline: #a08e7a;
+  --outline-variant: #534434;
+  
+  /* Primary Spiritual Accents */
+  --primary: #ffc174;
+  --primary-container: #f59e0b;
+  --on-primary: #472a00;
+  --on-primary-container: #ffddb8;
+  
+  /* Secondary & Tertiary */
+  --secondary: #ffb3ad;
+  --secondary-container: #a40217;
+  --tertiary: #8fd5ff;
+  --tertiary-container: #004966;
+  
+  /* Status & Accents */
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-orange: #f97316;
+  --status-success: #10b981;
+  --status-info: #38bdf8;
+  
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(23, 31, 51, 0.72);
+  --glass-bg-elevated: rgba(34, 42, 61, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-luminous: rgba(255, 193, 116, 0.2);
+  --glass-blur: 20px;
+  --glass-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+  --glow-primary: 0 4px 25px rgba(245, 158, 11, 0.35);
+  --glow-accent: 0 4px 30px rgba(239, 68, 68, 0.35);
+
+  /* Legacy compatibility aliases */
+  --bg-primary: var(--surface);
+  --bg-secondary: var(--surface-container-low);
+  --bg-card: var(--surface-container);
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-muted: var(--outline);
+  --accent: var(--accent-amber);
+  --accent-hover: var(--accent-orange);
+  --border: var(--glass-border);
+  --shadow: var(--glass-shadow);
 }
 
-/* Ensure smooth transitions */
+/* ==========================================================================
+   Global Base Transitions & Typography
+   ========================================================================== */
+
 * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Theme toggle button styles */
+/* Font helpers */
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-inter {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   Stitch Glassmorphism & UI Components
+   ========================================================================== */
+
+/* Sacred Gradient Text */
+.gradient-text,
+.stitch-gradient-text {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.gradient-text:hover,
+.stitch-gradient-text:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #ea580c 50%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stitch Primary Button */
+.btn-primary,
+.stitch-btn-primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #ef4444 100%);
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 15px 0 rgba(239, 68, 68, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary:hover,
+.stitch-btn-primary:hover {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #dc2626 100%);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px 0 rgba(239, 68, 68, 0.45);
+}
+
+.btn-primary:active,
+.stitch-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Stitch Secondary / 3D Action Button */
+.btn-secondary-stitch {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  color: var(--on-surface);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  border: 1px solid var(--glass-border-luminous);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-secondary-stitch:hover {
+  background: var(--glass-bg-elevated);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-primary);
+}
+
+/* Stitch Frosted Glass Card */
+.glass-card,
+.stitch-glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover,
+.stitch-glass-card:hover {
+  border-color: var(--glass-border-luminous);
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), var(--glow-primary);
+}
+
+/* Stitch Category Chip / Badge */
+.stitch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.stitch-chip-blue {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.stitch-chip-green {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+/* Luminous Glow Border & Backdrop */
+.stitch-glow {
+  position: relative;
+}
+
+.stitch-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.4), rgba(239, 68, 68, 0.1), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Fixed Theme Toggle Button */
 .theme-toggle {
   position: fixed;
   top: 20px;
   right: 20px;
   z-index: 1000;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 50px;
-  padding: 8px 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  padding: 8px 14px;
   cursor: pointer;
-  box-shadow: 0 2px 10px var(--shadow);
+  box-shadow: var(--glass-shadow);
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--text-primary);
+  color: var(--on-surface);
+  transition: all 0.3s ease;
 }
 
 .theme-toggle:hover {
-  background: var(--accent);
-  color: white;
+  background: var(--primary-container);
+  color: #ffffff;
+  border-color: var(--primary-container);
+  transform: scale(1.05);
+  box-shadow: var(--glow-primary);
 }
 
 .theme-toggle svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
-/* Hide appropriate icons based on theme */
-[data-theme="light"] .theme-toggle .moon-icon {
-  display: block;
-}
-
-[data-theme="light"] .theme-toggle .sun-icon {
-  display: none;
-}
-
-[data-theme="dark"] .theme-toggle .moon-icon {
-  display: none;
-}
-
-[data-theme="dark"] .theme-toggle .sun-icon {
-  display: block;
-}
+[data-theme="light"] .theme-toggle .moon-icon { display: block; }
+[data-theme="light"] .theme-toggle .sun-icon { display: none; }
+[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+[data-theme="dark"] .theme-toggle .sun-icon { display: block; }

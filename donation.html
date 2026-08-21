@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="shortcut icon" href="src/logo.png" type="image/x-icon">
-  <link rel="stylesheet" href="theme.css">
-  <title>Donate — Monastery360</title>
+  <link rel="stylesheet" href="theme.css?v=2.1">
+  <title>Donate — Kuzu Sikkim</title>
   <script>
     // Prevent theme flickering by setting theme immediately
     (function() {
-      const storedTheme = localStorage.getItem('monastery360-theme') || 
+      const storedTheme = localStorage.getItem('kuzu-sikkim-theme') ||
+                         localStorage.getItem('monastery360-theme') || 
                          localStorage.getItem('color-theme') || 
                          localStorage.getItem('theme');
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const theme = storedTheme || systemTheme;
+      const theme = storedTheme || 'dark';
       
       document.documentElement.setAttribute('data-theme', theme);
       if (theme === 'dark') {
@@ -925,7 +925,7 @@
       <!-- Header -->
       <div class="header">
         <div class="logo">
-          <img src="src/logo.png" alt="Monastery360 Logo" />
+          <img src="src/logo.png" alt="Kuzu Sikkim Logo" />
         </div>
         <div class="header-content">
           <h1>Support Our Mission</h1>
@@ -1047,7 +1047,7 @@
             <div class="security-note">
               <i class="fas fa-shield-alt"></i>
               <div class="security-note-text">
-                <strong>Secure & Trusted:</strong> All donations are processed through encrypted, secure payment gateways. No fees are deducted by Monastery360.
+                <strong>Secure & Trusted:</strong> All donations are processed through encrypted, secure payment gateways. No fees are deducted by Kuzu Sikkim.
               </div>
             </div>
 
@@ -1122,6 +1122,7 @@
   </div>
 
   <script src="main.js"></script>
+  <script src="theme.js"></script>
   <script src="scripts/donation.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-# Monastery360 – Digitizing & Showcasing Monasteries of Sikkim  
+# Kuzu Sikkim – Digitizing & Showcasing Monasteries of Sikkim  
 
-[![Website](https://img.shields.io/badge/Live-Demo-blue)](https://monastery360-rho.vercel.app/)  
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)  
+[![Website](https://img.shields.io/badge/Live-Demo-blue)](https://kuzusikkim.org)  
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./license.html)  
 
 ## 📖 Problem Statement  
 
@@ -15,12 +15,13 @@ Sikkim is home to over **200 monasteries**, many dating back to the 17th and 18t
 - Low global awareness compared to Ladakh, Bhutan, or Nepal.  
 - Endangered cultural assets (murals, manuscripts, oral traditions).  
 
-**Our Solution → Monastery360: A Digital Heritage Platform for Sikkim’s Monasteries**  
+**Our Solution → Kuzu Sikkim: A Digital Heritage & Interactive 3D Platform for Sikkim’s Monasteries**  
 
 ---
 
 ## 🌟 Key Features  
 
+✅ **View 3D Models** – Dedicated integration to explore high-fidelity 3D architectural models of sacred monasteries.  
 ✅ **360° Virtual Tours** – Panoramic monastery interiors & surroundings.  
 ✅ **Narrated Walkthroughs** – Multilingual support (English, Hindi, Nepali, Tibetan).  
 ✅ **Interactive Map** – Geo-tagged monastery locations, travel routes, and nearby attractions.  
@@ -60,7 +61,7 @@ Sikkim is home to over **200 monasteries**, many dating back to the 17th and 18t
 ## 📂 Project Structure  
 
 ```plaintext
-Monastery360
+Kuzu-Sikkim
 │
 ├── .gitattributes
 ├── 3D TOUR
@@ -202,8 +203,8 @@ Make sure you have the following installed:
 
 #### 1️⃣ Clone the Repository  
 ```bash
-git clone https://github.com/Sougata2006/Monastery360.git
-cd monastery360
+git clone https://github.com/Sougata2006/Monastery-360.git
+cd Sikkim
 ```
 
 #### 2️⃣ Backend Setup  

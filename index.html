@@ -1,42 +1,75 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Monastery360 - A Digital Heritage Platform for Sikkim’s Monasteries
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>
+      Kuzu Sikkim - A Digital Heritage Platform for Sikkim’s Monasteries
     </title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="shortcut icon" href="src/logo.png" type="image/x-icon" />
-    <link rel="stylesheet" href="theme.css" />
-
-    <script>
+<script>
+  (function() {
+    const savedTheme = localStorage.getItem('kuzu-sikkim-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="src/logo.png" rel="shortcut icon" type="image/x-icon">
+<link href="theme.css?v=2.1" rel="stylesheet">
+<script>
       tailwind.config = {
         darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: {
+                DEFAULT: "#0b1326",
+                dim: "#0b1326",
+                bright: "#31394d",
+                lowest: "#060e20",
+                low: "#131b2e",
+                container: "#171f33",
+                high: "#222a3d",
+                highest: "#2d3449",
+              },
+              "on-surface": "#dae2fd",
+              "on-surface-variant": "#d8c3ad",
+              primary: {
+                DEFAULT: "#ffc174",
+                container: "#f59e0b",
+                dim: "#ffb95f",
+              },
+              "on-primary": "#472a00",
+              "on-primary-container": "#613b00",
+              secondary: {
+                DEFAULT: "#ffb3ad",
+                container: "#a40217",
+              },
+              tertiary: {
+                DEFAULT: "#8fd5ff",
+                container: "#1abdff",
+              },
+              "accent-amber": "#f59e0b",
+              "accent-red": "#ef4444",
+              "accent-orange": "#f97316",
+            },
+            fontFamily: {
+              cinzel: ["Cinzel", "serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+          },
+        },
       };
     </script>
-
-    <style>
+<style>
       html {
         scroll-behavior: smooth;
       }
@@ -491,9 +524,10 @@ html.dark .nav-pill.active-page {
 
 
     </style>
-    <script>
+<script>
       // Theme initialization - synced with central theme system
       const savedTheme =
+        localStorage.getItem("kuzu-sikkim-theme") ||
         localStorage.getItem("color-theme") ||
         localStorage.getItem("monastery360-theme") ||
         localStorage.getItem("theme") ||
@@ -587,1683 +621,1056 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
     </script>
-  </head>
-
-  <body>
-    <header class="bg-white/80 backdrop-blur-lg shadow-md fixed w-full top-0 z-50 transition-all duration-300 dark:bg-slate-900 dark:shadow-slate-700">
-      <nav class="container mx-auto px-6 py-2.5 flex justify-between items-center">
-        <a
-          href="index.html"
-          class="flex items-center space-x-2 text-xl sm:text-2xl md:text-3xl font-bold transition-transform duration-300 hover:scale-105"
-          style="font-family: 'Cinzel', serif"
-        >
-          <img
-            src="src/logo.png"
-            alt="Logo"
-            class="w-6 h-6 sm:w-8 sm:h-8 object-contain"
-          />
-          <span class="text-base sm:text-lg md:text-xl lg:text-2xl gradient-text">Monastery360</span>
-        </a>
-
-        <!-- Modern Capsule Navigation -->
-        <div class="nav-desktop hidden md:flex items-center bg-gray-100/80 dark:bg-slate-800/80 rounded-full px-12 py-2 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container">
-          <a
-            href="index.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
-            data-page="home"
-          >
-            <span class="relative z-10">Home</span>
-          </a>
-          <a
-            href="monasteries.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
-            data-page="monasteries"
-          >
-            <span class="relative z-10">Monastery</span>
-          </a>
-          <a
-            href="galary.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
-            data-page="gallery"
-          >
-            <span class="relative z-10">Gallery</span>
-          </a>
-          <a
-            href="tourbooking.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
-            data-page="tourbooking"
-          >
-            <span class="relative z-10">Book Tour</span>
-          </a>
-          <a
-            href="donation.html"
-            class="nav-pill px-5 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden"
-            data-page="donation"
-          >
-            <span class="relative z-10">Donate</span>
-          </a>
-        </div>
-
-        <div class="flex items-center">
-          <!-- Theme Toggle -->
-          <button
-            id="theme-toggle"
-            type="button"
-            class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-slate-700 rounded-lg text-sm p-2.5 mr-4 transition-all duration-300"
-          >
-            <svg
-              id="theme-toggle-dark-icon"
-              class="hidden w-5 h-5"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg
-              id="theme-toggle-light-icon"
-              class="hidden w-5 h-5"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-              ></path>
-            </svg>
-          </button>
-
-          <!-- Login Button -->
-          <a
-            href="login.html"
-            class="hidden md:block btn-primary text-white font-semibold py-2 px-5 rounded-lg shadow-md mr-4"
-          >
+</head>
+<body>
+<header class="bg-white/80 backdrop-blur-lg shadow-md fixed w-full top-0 z-50 transition-all duration-300 dark:bg-slate-900 dark:shadow-slate-700">
+<nav class="container mx-auto px-6 py-2.5 flex justify-between items-center">
+<a class="flex items-center space-x-2 text-xl sm:text-2xl md:text-3xl font-bold transition-transform duration-300 hover:scale-105" href="index.html" style="font-family: Cinzel, serif;">
+<img alt="Kuzu Sikkim Logo" class="w-7 h-7 sm:w-9 sm:h-9 object-contain" src="src/logo.png">
+<span class="text-base sm:text-lg md:text-xl lg:text-2xl gradient-text">Kuzu Sikkim</span>
+</a>
+<!-- Modern Capsule Navigation -->
+<div class="nav-desktop hidden md:flex items-center bg-gray-100/80 dark:bg-slate-800/80 px-8 py-2 backdrop-blur-md shadow-lg border border-gray-200/50 dark:border-slate-700/50 nav-container rounded-2xl">
+<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="home" href="index.html">
+<span class="relative z-10">Home</span>
+</a>
+<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="monasteries" href="monasteries.html">
+<span class="relative z-10">Monasteries</span>
+</a>
+<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="gallery" href="galary.html">
+<span class="relative z-10">Gallery</span>
+</a>
+<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="tourbooking" href="tourbooking.html">
+<span class="relative z-10">Book Tour</span>
+</a>
+<a class="nav-pill px-4 py-2.5 rounded-full font-medium transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden" data-page="donation" href="donation.html">
+<span class="relative z-10">Donate</span>
+</a>
+<a class="nav-pill px-4 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm hover:scale-105 transform relative overflow-hidden text-amber-600 dark:text-amber-400 flex items-center gap-1.5" data-page="3dmodels" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="View Teammate's 3D Models">
+<i class="fas fa-cube text-xs"></i>
+<span class="relative z-10 font-bold">3D Models</span>
+<i class="fas fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+</a>
+</div>
+<div class="flex items-center">
+<!-- View 3D Models Button in Header -->
+<a class="hidden lg:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-orange-500/30 hover:scale-105 transition-all duration-300 mr-3 text-sm" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="Explore Interactive 3D Models">
+<i class="fas fa-cube"></i>
+<span class="">View 3D Models</span>
+<i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
+</a>
+<!-- Theme Toggle -->
+<button class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-slate-700 rounded-lg text-sm p-2.5 mr-4 transition-all duration-300" id="theme-toggle" type="button">
+<svg class="hidden w-5 h-5" fill="currentColor" id="theme-toggle-dark-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+</svg>
+<svg class="hidden w-5 h-5" fill="currentColor" id="theme-toggle-light-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<!-- Login Button -->
+<a class="hidden md:block btn-primary text-white font-semibold py-2 px-5 rounded-lg shadow-md mr-4" href="login.html">
             Log in / Sign up
           </a>
-
-          <!-- Mobile Menu Button -->
-          <button
-  id="mobile-menu-button"
-  class="md:hidden text-gray-700 focus:outline-none dark:text-slate-300 ml-3"
-  aria-expanded="false"
-  aria-controls="mobile-menu"
-  aria-label="Toggle navigation menu"
->
-            <svg
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 6h16M4 12h16m-7 6h7"
-              ></path>
-            </svg>
-          </button>
-        </div>
-      </nav>
-
-      <!-- Enhanced Mobile Menu -->
-      <div id="mobile-menu" class="nav-mobile hidden md:hidden px-6 pt-2 pb-4 dark:bg-slate-800">
-        <div class="flex flex-col space-y-3">
-          <a
-            href="index.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
-            data-page="home"
-          >
-            <span class="relative z-10">Home</span>
-          </a>
-          <a
-            href="monasteries.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
-            data-page="monasteries"
-          >
-            <span class="relative z-10">Monastery</span>
-          </a>
-          <a
-            href="galary.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
-            data-page="gallery"
-          >
-            <span class="relative z-10">Gallery</span>
-          </a>
-          <a
-            href="tourbooking.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
-            data-page="tourbooking"
-          >
-            <span class="relative z-10">Book Tour</span>
-          </a>
-          <a
-            href="donation.html"
-            class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden"
-            data-page="donation"
-          >
-            <span class="relative z-10">Donate</span>
-          </a>
-          <a
-            href="login.html"
-            class="block mt-4 btn-primary text-white font-semibold py-3 px-4 rounded-lg shadow-md text-center"
-          >
+<!-- Mobile Menu Button -->
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden text-gray-700 focus:outline-none dark:text-slate-300 ml-3" id="mobile-menu-button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</nav>
+<!-- Enhanced Mobile Menu -->
+<div class="nav-mobile hidden md:hidden px-6 pt-2 pb-4 dark:bg-slate-800" id="mobile-menu">
+<div class="flex flex-col space-y-3">
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden" data-page="home" href="index.html">
+<span class="relative z-10">Home</span>
+</a>
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden" data-page="monasteries" href="monasteries.html">
+<span class="relative z-10">Monasteries</span>
+</a>
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden" data-page="gallery" href="galary.html">
+<span class="relative z-10">Gallery</span>
+</a>
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden" data-page="tourbooking" href="tourbooking.html">
+<span class="relative z-10">Book Tour</span>
+</a>
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden" data-page="donation" href="donation.html">
+<span class="relative z-10">Donate</span>
+</a>
+<a class="mobile-nav-pill block text-center py-3 px-4 rounded-xl font-medium transition-all duration-300 relative overflow-hidden text-amber-500 font-bold bg-amber-500/10 border border-amber-500/30" data-page="3dmodels" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)">
+<span class="relative z-10 flex items-center justify-center gap-2">
+<i class="fas fa-cube"></i> View 3D Models <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+</span>
+</a>
+<a class="block mt-4 btn-primary text-white font-semibold py-3 px-4 rounded-lg shadow-md text-center" href="login.html">
             Log in / Sign up
           </a>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section
-        id="home"
-        class="pt-20 mt-12 h-screen bg-cover bg-center flex items-center justify-center text-white"
-        style="
-          background-image: url('Gallery/Photos/enchy.jpg');
-        "
-      >
-        <div
-          class="bg-black bg-opacity-60 p-12 rounded-2xl text-center max-w-4xl mx-auto"
-        >
-          <h1
-            class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight hero-text-animation"
-          >
-            Monastery <br />
-            <span class="gradient-text">The Soul of Sikkim</span>
-          </h1>
-
-          <p class="text-lg md:text-xl mb-8 hero-text-animation">
-            Explore over 200 ancient monasteries through immersive 360° virtual
-            tours, digital archives, and interactive guides.
-          </p>
-
-          <a
-            href="#tours"
-            class="btn-primary text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg w-full max-w-[250px] mx-auto block"
-          >
-            Start Your Journey
-          </a>
-        </div>
-      </section>
-
-      <section id="features" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6 text-center">
-          <h2 class="text-3xl font-bold mb-2 dark:text-white">
+</div>
+</div>
+</header>
+<main>
+<section class="pt-20 mt-12 min-h-screen bg-cover bg-center flex items-center justify-center text-white relative" id="home" style="background-image: url('Gallery/Photos/background.jpg');">
+<div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+<div class="relative z-10 bg-black/30 backdrop-blur-xl border border-white/10 p-8 sm:p-12 rounded-3xl text-center max-w-4xl mx-4 sm:mx-auto my-12 shadow-2xl"> <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-sm font-semibold mb-6 animate-pulse"> <i class="fas fa-mountain"></i>swagatam!<br></div> <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight hero-text-animation"> Kuzu Sikkim <br> <span class="gradient-text">The Land of lush flora and mountains</span></h1> <p class="text-base sm:text-lg md:text-xl text-gray-200 mb-8 hero-text-animation max-w-2xl mx-auto leading-relaxed tracking-wide"> Explore the awe-strucking ancient monasteries through immersive 360° virtual tours, interactive 3D models, digital archives, and cultural guides. </p> <div class="flex flex-col sm:flex-row items-center justify-center gap-4"> <a class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-sm font-semibold mb-6 animate-pulse" href="#tours"> <i class="fas fa-compass"></i> <span class="">Immerse in journey</span> </a> <a class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-sm font-semibold mb-6 animate-pulse" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="Explore Interactive 3D Models on Teammate's Website"> <i class="fas fa-cube text-lg text-primary"></i> <span class="">View 3D Models</span> <i class="fas fa-arrow-up-right-from-square text-xs opacity-75"></i> </a> </div> </div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="features">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl font-bold mb-2 dark:text-white">
             Our Key Features
           </h2>
-          <p class="text-gray-600 dark:text-slate-400 mb-16 max-w-2xl mx-auto">
+<p class="text-gray-600 dark:text-slate-400 mb-16 max-w-2xl mx-auto leading-relaxed tracking-wide">
             A unified platform to boost tourism, preserve cultural assets, and
             empower local communities.
           </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div
-              class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 dark:bg-slate-700"
-            >
-              <div
-                class="bg-red-100 text-red-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-red-500/10 dark:text-red-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9M3 12a9 9 0 019-9m-9 9a9 9 0 009 9m-9-9h18"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold mb-2 dark:text-white">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+<div class="bg-gray-50 p-8 hover:shadow-2xl transition-all dark:bg-slate-700 hover:scale-[1.02] duration-400 rounded-3xl shadow-xl">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9M3 12a9 9 0 019-9m-9 9a9 9 0 009 9m-9-9h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                 Virtual Tours
               </h3>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 Immersive 360° panoramic views and walkthroughs.
               </p>
-            </div>
-            <div
-              class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 dark:bg-slate-700"
-            >
-              <div
-                class="bg-amber-100 text-amber-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-amber-500/10 dark:text-amber-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold mb-2 dark:text-white">
+</div>
+<div class="bg-gray-50 p-8 hover:shadow-2xl transition-all dark:bg-slate-700 hover:scale-[1.02] duration-400 rounded-3xl shadow-xl">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                 Digital Archives
               </h3>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 Scans of manuscripts, murals, and documents.
               </p>
-            </div>
-            <div
-              class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 dark:bg-slate-700"
-            >
-              <div
-                class="bg-red-100 text-red-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-red-500/10 dark:text-red-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold mb-2 dark:text-white">
+</div>
+<div class="bg-gray-50 p-8 hover:shadow-2xl transition-all dark:bg-slate-700 hover:scale-[1.02] duration-400 rounded-3xl shadow-xl">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                 Interactive Map
               </h3>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 Geo-tagged locations with routes and info.
               </p>
-            </div>
-            <div
-              class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 dark:bg-slate-700"
-            >
-              <div
-                class="bg-amber-100 text-amber-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-amber-500/10 dark:text-amber-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold mb-2 dark:text-white">
+</div>
+<div class="bg-gray-50 p-8 hover:shadow-2xl transition-all dark:bg-slate-700 hover:scale-[1.02] duration-400 rounded-3xl shadow-xl">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-6 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                 Cultural Calendar
               </h3>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 Schedules for events, festivals, and rituals.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tours" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="tours">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
             360° Virtual Tours
           </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="flex flex-col">
-              <div
-                data-tour-url="https://www.google.com/maps/embed?pb=!4v1758008799987!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0VfNWJDZlE.!2m2!1d27.36641022759916!2d88.22990891649984!3f40!4f10!5f0.7820865974627469"
-                class="tour-card group block rounded-xl shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-red-500 hover:bg-red-600 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer relative overflow-hidden"
-                style="
-                  background-image: url('Gallery/Photos/Dubdi Monastery.jpg');
-                  background-size: cover;
-                  background-position: center;
-                "
-              ></div>
-              <h3
-                class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white"
-              >
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="flex flex-col">
+<div class="tour-card group block shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-red-500 hover:bg-red-600 transition-all transform hover:-translate-y-2 cursor-pointer relative overflow-hidden rounded-3xl duration-400" data-tour-url="https://www.google.com/maps/embed?pb=!4v1758008799987!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0VfNWJDZlE.!2m2!1d27.36641022759916!2d88.22990891649984!3f40!4f10!5f0.7820865974627469" style="background-image: url('Gallery/Photos/Dubdi Monastery.jpg'); background-size: cover; background-position: center center;"></div>
+<h3 class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white">
                 Dubdi Monastery
               </h3>
-              <p class="mt-2 text-center text-gray-700 dark:text-slate-200">
+<p class="mt-2 text-center text-gray-700 dark:text-slate-200 leading-relaxed tracking-wide">
                 Discover one of Sikkim's oldest monasteries.
               </p>
-            </div>
-            <div class="flex flex-col">
-              <div
-                data-tour-url="https://www.google.com/maps/embed?pb=!4v1758008954081!6m8!1m7!1sCAoSHENJQUJJaEFHYnlmUVF3WEFFMmVudUt3QUNhTTA.!2m2!1d27.33593677395685!2d88.61916587167339!3f113.16112390352609!4f8.960462631415766!5f0.4000000000000002"
-                class="tour-card group block rounded-xl shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-amber-500 hover:bg-amber-600 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer relative overflow-hidden"
-                style="
-                  background-image: url('Gallery/Photos/enchy.jpg');
-                  background-size: cover;
-                  background-position: center;
-                "
-              ></div>
-              <h3
-                class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white"
-              >
+</div>
+<div class="flex flex-col">
+<div class="tour-card group block shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-amber-500 hover:bg-amber-600 transition-all transform hover:-translate-y-2 cursor-pointer relative overflow-hidden rounded-3xl duration-400" data-tour-url="https://www.google.com/maps/embed?pb=!4v1758008954081!6m8!1m7!1sCAoSHENJQUJJaEFHYnlmUVF3WEFFMmVudUt3QUNhTTA.!2m2!1d27.33593677395685!2d88.61916587167339!3f113.16112390352609!4f8.960462631415766!5f0.4000000000000002" style="background-image: url('Gallery/Photos/Enchey Monastery.jpg'); background-size: cover; background-position: center center;"></div>
+<h3 class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white">
                 Enchey Monastery
               </h3>
-              <p class="mt-2 text-center text-gray-700 dark:text-slate-200">
+<p class="mt-2 text-center text-gray-700 dark:text-slate-200 leading-relaxed tracking-wide">
                 Experience the vibrant murals and serene courtyards.
               </p>
-            </div>
-            <div class="flex flex-col">
-              <div
-                data-tour-url="https://www.google.com/maps/embed?pb=!4v1758009045687!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREUtSTJBbXdF!2m2!1d27.41250043052966!2d88.58361050014649!3f5.714297324008097!4f4.9431128493713175!5f0.7820865974627469"
-                class="tour-card group block rounded-xl shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-emerald-500 hover:bg-emerald-600 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer relative overflow-hidden"
-                style="
-                  background-image: url('Gallery/Photos/phodong-monastery.jpeg');
-                  background-size: cover;
-                  background-position: center;
-                "
-              ></div>
-              <h3
-                class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white"
-              >
+</div>
+<div class="flex flex-col">
+<div class="tour-card group block shadow-xl p-8 flex flex-col justify-end h-72 text-white bg-emerald-500 hover:bg-emerald-600 transition-all transform hover:-translate-y-2 cursor-pointer relative overflow-hidden rounded-3xl duration-400" data-tour-url="https://www.google.com/maps/embed?pb=!4v1758009045687!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREUtSTJBbXdF!2m2!1d27.41250043052966!2d88.58361050014649!3f5.714297324008097!4f4.9431128493713175!5f0.7820865974627469" style="background-image: url('Gallery/Photos/Phodong Monastery.jpeg'); background-size: cover; background-position: center center;"></div>
+<h3 class="mt-4 text-2xl font-bold text-center text-gray-900 dark:text-white">
                 Phodong Monastery
               </h3>
-              <p class="mt-2 text-center text-gray-700 dark:text-slate-200">
+<p class="mt-2 text-center text-gray-700 dark:text-slate-200 leading-relaxed tracking-wide">
                 Visit the site of the famous Bhumchu festival.
               </p>
-            </div>
-          </div>
-          
-          <!-- View More Button -->
-          <div class="text-center mt-12">
-            <a 
-              href="monasteries.html" 
-              class="btn-primary inline-block px-8 py-3 text-white rounded-lg transition transform hover:scale-105 font-semibold shadow-lg"
-            >
+</div>
+</div>
+<!-- View More Button -->
+<div class="text-center mt-12">
+<a class="btn-primary inline-block px-8 py-3 text-white rounded-lg transition transform hover:scale-105 font-semibold shadow-lg" href="monasteries.html">
               View More Monasteries
             </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3D View Section -->
-      <section id="3d-tours" class="py-20 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-6 dark:text-white">
-            3D Interactive Models
-          </h2>
-          <p class="text-center text-gray-600 dark:text-gray-300 mb-16 max-w-3xl mx-auto">
-            Explore detailed 3D reconstructions of monastery architecture, artifacts, and sacred spaces with interactive features and detailed annotations.
-          </p>
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- 3D Model Card 1 -->
-            <a href="3D TOUR/INDEX.HTML" class="block bg-white dark:bg-slate-700 rounded-xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
-              <div class="relative h-64 bg-gradient-to-br from-green-700 to-purple-100 flex items-center justify-center">
-                <div class="text-white text-center">
-                  <i class="fas fa-cube text-6xl mb-4 opacity-80"></i>
-                  <p class="text-lg font-semibold">3D Model Ready</p>
-                </div>
-                <!-- 3D Model Placeholder -->
-                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                  <span class="bg-white bg-opacity-90 text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-opacity-100 transition-colors">
-                    Launch 3D View
+</div>
+</div>
+</section>
+<!-- 3D View Section -->
+<section class="bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 py-24" id="3d-tours">
+<div class="container mx-auto px-6">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<span class="text-primary font-semibold uppercase tracking-wider text-sm">Next-Gen Heritage</span>
+<h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4 dark:text-white">
+              3D Interactive Models &amp; VR
+            </h2>
+<p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed tracking-wide">
+              Explore detailed 3D reconstructions of Sikkim's monastery architecture, artifacts, and sacred spaces with interactive orbit controls, VR mode, and cultural annotations.
+            </p>
+</div>
+<!-- Teammate 3D Models Featured Banner -->
+<div class="mb-12 bg-primary-container/10 border border-primary/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl backdrop-blur-md">
+<div class="flex items-center gap-5 text-left">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-on-primary shadow-lg text-2xl flex-shrink-0">
+<i class="fas fa-cubes"></i>
+</div>
+<div>
+<h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                  Teammate's 3D Models Portal
+                </h3>
+<p class="text-gray-600 dark:text-gray-300 text-sm mt-1 leading-relaxed tracking-wide">
+                  High-fidelity 3D architectural models, realistic lighting, and interactive spatial tours developed for Kuzu Sikkim.
+                </p>
+</div>
+</div>
+<a class="btn-primary flex-shrink-0 inline-flex items-center gap-2 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg hover:scale-105 transition-all text-base" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)" title="Launch Teammate's 3D Models Website">
+<i class="fas fa-cube text-lg"></i>
+<span class="">View 3D Models</span>
+<i class="fas fa-arrow-up-right-from-square text-xs opacity-80"></i>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- 3D Model Card 1 -->
+<a class="group block bg-white dark:bg-slate-700 shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all border border-gray-100 dark:border-slate-600 rounded-3xl duration-400 hover:scale-[1.02]" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)">
+<div class="relative h-64 bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center overflow-hidden">
+<div class="text-white text-center transform group-hover:scale-110 transition duration-500">
+<i class="fas fa-cube text-6xl mb-4 text-primary"></i>
+<p class="text-lg font-semibold leading-relaxed tracking-wide">Dubdi 3D Model</p>
+</div>
+<!-- 3D Model Hover Overlay -->
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<span class="bg-white text-gray-900 px-6 py-2.5 rounded-full font-bold shadow-lg flex items-center gap-2">
+<i class="fas fa-play text-primary"></i> Launch 3D Model
                   </span>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-amber-500 transition-colors">
                   Dubdi Monastery Architecture
                 </h3>
-                <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                  Interactive 3D model showcasing the intricate architectural details and layout of the famous Dubdi Monastery.
+<p class="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed tracking-wide">
+                  Interactive 3D model showcasing the intricate 1701 wooden architectural details and layout of the ancient Dubdi Monastery.
                 </p>
-                <div class="flex items-center justify-between">
-                  <span class="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                    <i class="fas fa-eye mr-1"></i> 360° Rotatable
+<div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-slate-600">
+<span class="text-sm text-blue-600 dark:text-blue-400 font-medium flex items-center gap-1">
+<i class="fas fa-arrows-spin"></i> 360° Rotatable
                   </span>
-                  <span class="text-sm text-green-600 dark:text-green-400 font-medium">
-                    <i class="fas fa-info-circle mr-1"></i> Annotated
+<span class="text-sm text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+<i class="fas fa-vr-cardboard"></i> WebXR Ready
                   </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 3D Model Card 2 -->
-            <a href="notAvailable.html" class="block bg-white dark:bg-slate-700 rounded-xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
-              <div class="relative h-64 bg-gradient-to-br from-red-700 to-purple-600 flex items-center justify-center">
-                <div class="text-white text-center">
-                  <i class="fas fa-cube text-6xl mb-4 opacity-80"></i>
-                  <p class="text-lg font-semibold">3D Model Not Ready</p>
-                </div>
-                <!-- 3D Model Placeholder -->
-                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                  <span class="bg-white bg-opacity-90 text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-opacity-100 transition-colors">
-                    Launch 3D View
+</div>
+</div>
+</a>
+<!-- 3D Model Card 2 -->
+<a class="group block bg-white dark:bg-slate-700 shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all border border-gray-100 dark:border-slate-600 rounded-3xl duration-400 hover:scale-[1.02]" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)">
+<div class="relative h-64 bg-gradient-to-br from-amber-600 to-red-800 flex items-center justify-center overflow-hidden">
+<div class="text-white text-center transform group-hover:scale-110 transition duration-500">
+<i class="fas fa-cube text-6xl mb-4 text-primary"></i>
+<p class="text-lg font-semibold leading-relaxed tracking-wide">Rumtek 3D Model</p>
+</div>
+<!-- 3D Model Hover Overlay -->
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<span class="bg-white text-gray-900 px-6 py-2.5 rounded-full font-bold shadow-lg flex items-center gap-2">
+<i class="fas fa-play text-primary"></i> Launch 3D Model
                   </span>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-amber-500 transition-colors">
                   Rumtek Monastery Architecture
                 </h3>
-                <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                  Interactive 3D model showcasing the intricate architectural details and layout of the famous Rumtek Monastery.
+<p class="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed tracking-wide">
+                  Interactive 3D reconstruction showcasing the majestic multi-tier complex and courtyard of the Dharma Chakra Centre.
                 </p>
-                <div class="flex items-center justify-between">
-                  <span class="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                    <i class="fas fa-eye mr-1"></i> 360° Rotatable
+<div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-slate-600">
+<span class="text-sm text-blue-600 dark:text-blue-400 font-medium flex items-center gap-1">
+<i class="fas fa-arrows-spin"></i> 360° Rotatable
                   </span>
-                  <span class="text-sm text-green-600 dark:text-green-400 font-medium">
-                    <i class="fas fa-info-circle mr-1"></i> Annotated
+<span class="text-sm text-amber-600 dark:text-amber-400 font-medium flex items-center gap-1">
+<i class="fas fa-circle-check"></i> Interactive
                   </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- 3D Model Card 3 -->
-            <a href="notAvailable.html" class="block bg-white dark:bg-slate-700 rounded-xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
-              <div class="relative h-64 bg-gradient-to-br from-red-700 to-purple-600 flex items-center justify-center">
-                <div class="text-white text-center">
-                  <i class="fas fa-cube text-6xl mb-4 opacity-80"></i>
-                  <p class="text-lg font-semibold">3D Model Not Ready</p>
-                </div>
-                <!-- 3D Model Placeholder -->
-                <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                  <span class="bg-white bg-opacity-90 text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-opacity-100 transition-colors">
-                    Launch 3D View
+</div>
+</div>
+</a>
+<!-- 3D Model Card 3 -->
+<a class="group block bg-white dark:bg-slate-700 shadow-xl overflow-hidden transform hover:-translate-y-2 transition-all border border-gray-100 dark:border-slate-600 rounded-3xl duration-400 hover:scale-[1.02]" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)">
+<div class="relative h-64 bg-gradient-to-br from-indigo-700 to-purple-900 flex items-center justify-center overflow-hidden">
+<div class="text-white text-center transform group-hover:scale-110 transition duration-500">
+<i class="fas fa-cube text-6xl mb-4 text-primary"></i>
+<p class="text-lg font-semibold leading-relaxed tracking-wide">Tashiding 3D Model</p>
+</div>
+<!-- 3D Model Hover Overlay -->
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<span class="bg-white text-gray-900 px-6 py-2.5 rounded-full font-bold shadow-lg flex items-center gap-2">
+<i class="fas fa-play text-primary"></i> Launch 3D Model
                   </span>
-                </div>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-amber-500 transition-colors">
                   Tashiding Monastery Architecture
                 </h3>
-                <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">
-                  Interactive 3D model showcasing the intricate architectural details and layout of the famous Tashiding Monastery.
+<p class="text-gray-600 dark:text-gray-300 text-sm mb-4 leading-relaxed tracking-wide">
+                  Interactive 3D model of Tashiding, the sacred heart of Sikkim on a heart-shaped hill between Rathong and Rangeet rivers.
                 </p>
-                <div class="flex items-center justify-between">
-                  <span class="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                    <i class="fas fa-eye mr-1"></i> 360° Rotatable
+<div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-slate-600">
+<span class="text-sm text-blue-600 dark:text-blue-400 font-medium flex items-center gap-1">
+<i class="fas fa-arrows-spin"></i> 360° Rotatable
                   </span>
-                  <span class="text-sm text-green-600 dark:text-green-400 font-medium">
-                    <i class="fas fa-info-circle mr-1"></i> Annotated
+<span class="text-sm text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-1">
+<i class="fas fa-star"></i> Sacred Chortens
                   </span>
-                </div>
-              </div>
-            </a>
-            
-          </div>
-
-          <!-- Features Section -->
-          <div class="mt-16 bg-white dark:bg-slate-700 rounded-2xl p-8 shadow-lg">
-            <h3 class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">
+</div>
+</div>
+</a>
+</div>
+<!-- Features Section -->
+<div class="mt-16 bg-white dark:bg-slate-700 rounded-2xl p-8 shadow-lg">
+<h3 class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">
               3D Experience Features
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="text-center">
-                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i class="fas fa-mouse-pointer text-blue-600 dark:text-blue-400 text-2xl"></i>
-                </div>
-                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Interactive Controls</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Rotate, zoom, and pan with intuitive mouse and touch controls</p>
-              </div>
-              <div class="text-center">
-                <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i class="fas fa-layer-group text-green-600 dark:text-green-400 text-2xl"></i>
-                </div>
-                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Layered Details</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Explore different layers and components of architectural structures</p>
-              </div>
-              <div class="text-center">
-                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i class="fas fa-info-circle text-purple-600 dark:text-purple-400 text-2xl"></i>
-                </div>
-                <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Rich Annotations</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Click on hotspots to learn about historical and cultural significance</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="py-20 text-center container mx-auto px-6 bg-white dark:bg-[#0f172a]"
-      >
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div>
-            <h3 class="text-4xl font-bold text-orange-500">75+</h3>
-            <p class="text-slate-500 dark:text-slate-400">Monasteries</p>
-          </div>
-          <div>
-            <h3 class="text-4xl font-bold text-red-500">1200+</h3>
-            <p class="text-slate-500 dark:text-slate-400">Digital Assets</p>
-          </div>
-          <div>
-            <h3 class="text-4xl font-bold text-yellow-500">5</h3>
-            <p class="text-slate-500 dark:text-slate-400">Languages</p>
-          </div>
-          <div>
-            <h3 class="text-4xl font-bold text-cyan-500">24/7</h3>
-            <p class="text-slate-500 dark:text-slate-400">Access</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="manuscripts" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
-            Digital Archives: Manuscripts & Murals
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fas fa-sliders text-primary text-2xl"></i>
+</div>
+<h4 class="font-semibold text-gray-900 dark:text-white mb-2">Interactive Controls</h4>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed tracking-wide">Rotate, zoom, and pan with intuitive mouse and touch controls</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fas fa-layer-group text-primary text-2xl"></i>
+</div>
+<h4 class="font-semibold text-gray-900 dark:text-white mb-2">Layered Details</h4>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed tracking-wide">Explore different layers and components of architectural structures</p>
+</div>
+<div class="text-center">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fas fa-tags text-primary text-2xl"></i>
+</div>
+<h4 class="font-semibold text-gray-900 dark:text-white mb-2">Rich Annotations</h4>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed tracking-wide">Click on hotspots to learn about historical and cultural significance</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="text-center container mx-auto px-6 bg-white dark:bg-[#0f172a] py-24">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<h3 class="text-4xl font-bold text-primary">80+</h3>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed tracking-wide">Monasteries</p>
+</div>
+<div>
+<h3 class="text-4xl font-bold text-primary">120+</h3>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed tracking-wide">Digital Assets</p>
+</div>
+<div>
+<h3 class="text-4xl font-bold text-primary">5</h3>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed tracking-wide">Languages</p>
+</div>
+<div>
+<h3 class="text-4xl font-bold text-primary">24/7</h3>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed tracking-wide">Access</p>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="manuscripts">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
+            Digital Archives: Manuscripts &amp; Murals
           </h2>
-
-          <!-- Grid Wrapper -->
-          <div
-            id="manuscript-grid"
-            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-8"
-          >
-            <!-- Row 1 (always visible) -->
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group"
-            >
-              <img
-                src="Gallery/Photos/manuscript1.png"
-                alt="Prayer Wheels"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group"
-            >
-              <img
-                src="Gallery/Photos/manuscript2.png"
-                alt="Thangka Painting"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group"
-            >
-              <img
-                src="Gallery/Photos/manuscript3.png"
-                alt="Monastery Architecture"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group"
-            >
-              <img
-                src="Gallery/Photos/manuscript4.png"
-                alt="Sacred Texts"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group"
-            >
-              <img
-                src="Gallery/Photos/manuscript5.png"
-                alt="Mandala Artwork"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-
-            <!-- Hidden items -->
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item"
-            >
-              <img
-                src="Gallery/Photos/newmanuscript1.png"
-                alt="Prayer Wheels"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item"
-            >
-              <img
-                src="Gallery/Photos/newmanuscript2.png"
-                alt="Thangka Painting"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item"
-            >
-              <img
-                src="Gallery/Photos/newmanuscript3.png"
-                alt="Monastery Architecture"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item"
-            >
-              <img
-                src="Gallery/Photos/newmanuscript4.png"
-                alt="Sacred Texts"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-            <div
-              class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item"
-            >
-              <img
-                src="Gallery/Photos/newmanuscript5.png"
-                alt="Mandala Artwork"
-                class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300"
-              />
-            </div>
-          </div>
-
-          <!-- Buttons -->
-          <div class="text-center mt-8">
-            <button
-              id="viewMoreBtn"
-              class="btn-primary px-6 py-2 text-white rounded-lg transition transform hover:scale-110"
-            >
+<!-- Grid Wrapper -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-8" id="manuscript-grid">
+<!-- Row 1 (always visible) -->
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group">
+<img alt="Prayer Wheels" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/manuscript1.png">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group">
+<img alt="Thangka Painting" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/manuscript2.png">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group">
+<img alt="Monastery Architecture" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/manuscript3.png">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group">
+<img alt="Sacred Texts" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/manuscript4.png">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group">
+<img alt="Mandala Artwork" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/manuscript5.png">
+</div>
+<!-- Hidden items -->
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item">
+<img alt="Prayer Wheels" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/culture1.jpg">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item">
+<img alt="Thangka Painting" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/culture2.jpg">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item">
+<img alt="Monastery Architecture" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/culture 3.jpg">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item">
+<img alt="Sacred Texts" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/monasteric life 1.jpg">
+</div>
+<div class="aspect-square overflow-hidden rounded-lg shadow-lg group hidden extra-item">
+<img alt="Mandala Artwork" class="manuscript-img w-full h-full object-cover cursor-pointer group-hover:scale-110 transition-transform duration-300" src="Gallery/Photos/sikkim festival 1.jpg">
+</div>
+</div>
+<!-- Buttons -->
+<div class="text-center mt-8">
+<button class="btn-primary px-6 py-2 text-white rounded-lg transition transform hover:scale-110" id="viewMoreBtn">
               View More
             </button>
-            <button
-              id="viewLessBtn"
-              class="px-6 py-2 bg-gray-600 text-white rounded-lg transition transform hover:scale-110 hover:bg-gray-700 hidden"
-            >
+<button class="px-6 py-2 bg-gray-600 text-white rounded-lg transition transform hover:scale-110 hover:bg-gray-700 hidden" id="viewLessBtn">
               View Less
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Lightbox Modal -->
-      <div
-        id="lightbox-modal"
-        class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50"
-      >
-        <!-- Close Button -->
-        <button
-          id="lightbox-close-btn"
-          class="absolute top-4 right-6 text-white text-3xl font-bold"
-        >
-          &times;
+</div>
+</div>
+</section>
+<!-- Lightbox Modal -->
+<div class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50" id="lightbox-modal">
+<!-- Close Button -->
+<button class="absolute top-4 right-6 text-white text-3xl font-bold" id="lightbox-close-btn">
+          ×
         </button>
-
-        <!-- Prev Button -->
-        <button
-          id="lightbox-prev-btn"
-          class="absolute left-6 top-1/2 -translate-y-1/2 text-white text-4xl"
-        >
-          &#10094;
+<!-- Prev Button -->
+<button class="absolute left-6 top-1/2 -translate-y-1/2 text-white text-4xl" id="lightbox-prev-btn">
+          ❮
         </button>
-
-        <!-- Image & Caption -->
-        <div class="text-center">
-          <img
-            id="lightbox-img"
-            src=""
-            alt="Lightbox Image"
-            class="max-h-[80vh] max-w-[90vw] mx-auto rounded-lg shadow-lg"
-          />
-          <p id="lightbox-caption-text" class="text-white mt-4 text-lg"></p>
-        </div>
-
-        <!-- Next Button -->
-        <button
-          id="lightbox-next-btn"
-          class="absolute right-6 top-1/2 -translate-y-1/2 text-white text-4xl"
-        >
-          &#10095;
+<!-- Image & Caption -->
+<div class="text-center">
+<img alt="Lightbox Image" class="max-h-[80vh] max-w-[90vw] mx-auto rounded-lg shadow-lg" id="lightbox-img" src="">
+<p class="text-white mt-4 text-lg leading-relaxed tracking-wide" id="lightbox-caption-text"></p>
+</div>
+<!-- Next Button -->
+<button class="absolute right-6 top-1/2 -translate-y-1/2 text-white text-4xl" id="lightbox-next-btn">
+          ❯
         </button>
-      </div>
-
-      <section id="monk-prayers" class="py-20 bg-slate-50 dark:bg-slate-900">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
+</div>
+<section class="bg-slate-50 dark:bg-slate-900 py-24" id="monk-prayers">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
             Monk Prayers
           </h2>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
-          >
-            <div
-              class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div class="flex items-center mb-4">
-                <div
-                  class="bg-amber-100 text-amber-600 rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-amber-500/10 dark:text-amber-400"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-xl font-semibold dark:text-white">
-                    Morning Chant of Compassion
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-slate-400">
-                    Recorded at Pemayangtse
-                  </p>
-                </div>
-              </div>
-              <audio controls class="w-full">
-                <source src="Gallery/Audio/prayar1.mp3" type="audio/mpeg" />
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+<div class="flex items-center mb-4">
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<audio class="w-full" controls="">
+<source src="Gallery/Audio/prayar1.mp3" type="audio/mpeg">
                 Your browser does not support the audio element.
               </audio>
-            </div>
-            <div
-              class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div class="flex items-center mb-4">
-                <div
-                  class="bg-red-100 text-red-600 rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-red-500/10 dark:text-red-400"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-xl font-semibold dark:text-white">
-                    Evening Prayer for Peace
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-slate-400">
-                    Recorded at Rumtek Monastery
-                  </p>
-                </div>
-              </div>
-              <audio controls class="w-full">
-                <source
-                  src="Gallery/Audio/eveningprayer.mp3"
-                  type="audio/mpeg"
-                />
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+<div class="flex items-center mb-4">
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<audio class="w-full" controls="">
+<source src="Gallery/Audio/eveningprayer.mp3" type="audio/mpeg">
                 Your browser does not support the audio element.
               </audio>
-            </div>
-            <div
-              class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div class="flex items-center mb-4">
-                <div
-                  class="bg-emerald-100 text-emerald-600 rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-emerald-500/10 dark:text-emerald-400"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-xl font-semibold dark:text-white">
-                    Heart Sutra Recitation
-                  </h3>
-                  <p class="text-sm text-gray-500 dark:text-slate-400">
-                    Recorded at Tashiding
-                  </p>
-                </div>
-              </div>
-              <audio controls class="w-full">
-                <source
-                  src="Gallery/Audio/HeartSutraprayer.mp3"
-                  type="audio/mpeg"
-                />
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+<div class="flex items-center mb-4">
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="bg-primary-container/20 text-primary rounded-full h-12 w-12 flex items-center justify-center mr-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0M18.364 18.364A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<audio class="w-full" controls="">
+<source src="Gallery/Audio/HeartSutraprayer.mp3" type="audio/mpeg">
                 Your browser does not support the audio element.
               </audio>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="prayer-videos" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
-            Sacred Chants & Prayer Videos
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-            <div
-              class="bg-white dark:bg-slate-700 rounded-xl shadow-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.03]"
-            >
-              <div class="aspect-video">
-                <video
-                  id="mani-mantra-video"
-                  class="w-full h-full"
-                  controls
-                  preload="none"
-                  poster="src/logo_16x9.png"
-                  muted
-                >
-                  <source
-                    src="Gallery/Videos/ManiMantraChanting.mp4"
-                    type="video/mp4"
-                  />
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="prayer-videos">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-16 dark:text-white">HYMNS from saints</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+<div class="bg-white dark:bg-slate-700 rounded-xl shadow-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.03]">
+<div class="aspect-video">
+<video class="w-full h-full" controls="" id="mani-mantra-video" muted="" poster="src/logo_16x9.png" preload="none">
+<source src="Gallery/Videos/ManiMantraChanting.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2 dark:text-white">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                   Mani Mantra Chanting Ceremony
                 </h3>
-                <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                   Experience the powerful resonance of the Om Mani Padme Hum
                   chant.
                 </p>
-              </div>
-            </div>
-
-            <div
-              class="bg-white dark:bg-slate-700 rounded-xl shadow-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.03]"
-            >
-              <div class="aspect-video">
-                <video
-                  id="vajra-guru-video"
-                  class="w-full h-full"
-                  controls
-                  preload="none"
-                  poster="src/logo_16x9.png"
-                  muted
-                >
-                  <source
-                    src="Gallery/Videos/VajraGuruMantra.mp4"
-                    type="video/mp4"
-                  />
+</div>
+</div>
+<div class="bg-white dark:bg-slate-700 rounded-xl shadow-2xl overflow-hidden group transition-all duration-300 hover:scale-[1.03]">
+<div class="aspect-video">
+<video class="w-full h-full" controls="" id="vajra-guru-video" muted="" poster="src/logo_16x9.png" preload="none">
+<source src="Gallery/Videos/VajraGuruMantra.mp4" type="video/mp4">
                   Your browser does not support the video tag.
                 </video>
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2 dark:text-white">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2 dark:text-white">
                   Vajra Guru Mantra Recitation
                 </h3>
-                <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                   A visual journey accompanying the recitation of the
                   Padmasambhava mantra.
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="map" class="py-20 bg-slate-50 dark:bg-slate-900">
-        <div class="container mx-auto px-6 text-center">
-          <h2 class="text-3xl font-bold mb-4 dark:text-white">
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-slate-50 dark:bg-slate-900 py-24" id="map">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl font-bold mb-4 dark:text-white">
             Interactive Map of Monasteries
           </h2>
-          <p class="text-gray-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">
+<p class="text-gray-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed tracking-wide">
             Find every monastery, plan your trip, and discover nearby
             attractions.
           </p>
-          <div
-            class="rounded-xl shadow-2xl overflow-hidden mb-10 border-4 border-white dark:border-slate-600"
-          >
-            <iframe
-              src="https://maps.google.com/maps?q=sikkim%20monasteries&t=&z=9&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="450"
-              frameborder="0"
-              style="border: 0"
-              allowfullscreen=""
-              aria-hidden="false"
-              tabindex="0"
-            ></iframe>
-          </div>
-          <a
-            href="https://www.google.com/maps/search/monasteries+in+sikkim/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-primary inline-block text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg"
-            >Launch Live Map</a
-          >
-        </div>
-      </section>
-
-      <section id="calendar" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
+<div class="rounded-xl shadow-2xl overflow-hidden mb-10 border-4 border-white dark:border-slate-600">
+<iframe allowfullscreen="" aria-hidden="false" frameborder="0" height="450" src="https://maps.google.com/maps?q=sikkim%20monasteries&amp;t=&amp;z=9&amp;ie=UTF8&amp;iwloc=&amp;output=embed" style="border: 0" tabindex="0" width="100%"></iframe>
+</div>
+<a class="btn-primary inline-block text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg" href="https://www.google.com/maps/search/monasteries+in+sikkim/" rel="noopener noreferrer" target="_blank">Launch Live Map</a>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="calendar">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-16 dark:text-white">
             Cultural Calendar
           </h2>
-          <div
-            class="max-w-5xl mx-auto bg-gray-50 dark:bg-slate-700 p-6 md:p-8 rounded-2xl shadow-xl"
-          >
-            <div class="flex items-center justify-between mb-6 px-2">
-              <h3 class="text-2xl font-semibold dark:text-white">
+<div class="max-w-5xl mx-auto bg-gray-50 dark:bg-slate-700 p-6 md:p-8 rounded-2xl shadow-xl">
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="text-2xl font-semibold dark:text-white">
                 September 2025
               </h3>
-              <div class="flex space-x-2">
-                <button
-                  class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-600 transition duration-300"
-                  aria-label="Previous Month"
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M15 19l-7-7 7-7"
-                    ></path>
-                  </svg>
-                </button>
-                <button
-                  class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-600 transition duration-300"
-                  aria-label="Next Month"
-                >
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M9 5l7 7-7 7"
-                    ></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div
-              class="grid grid-cols-7 gap-2 text-center text-sm font-medium text-gray-500 dark:text-slate-400 mb-2"
-            >
-              <div>Sun</div>
-              <div>Mon</div>
-              <div>Tue</div>
-              <div>Wed</div>
-              <div>Thu</div>
-              <div>Fri</div>
-              <div>Sat</div>
-            </div>
-            <div class="grid grid-cols-7 gap-1 md:gap-2">
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">1</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">2</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border-2 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-2 overflow-hidden relative"
-              >
-                <span class="font-bold text-blue-700 dark:text-blue-400"
-                  >3</span
-                >
-                <div
-                  class="mt-1 text-[10px] xl:text-xs bg-blue-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block"
-                >
+<div class="flex space-x-2">
+<button aria-label="Previous Month" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-600 transition duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<button aria-label="Next Month" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-600 transition duration-300">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center text-sm font-medium text-gray-500 dark:text-slate-400 mb-2">
+<div class="">Sun</div>
+<div class="">Mon</div>
+<div class="">Tue</div>
+<div class="">Wed</div>
+<div class="">Thu</div>
+<div class="">Fri</div>
+<div class="">Sat</div>
+</div>
+<div class="grid grid-cols-7 gap-1 md:gap-2">
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">1</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">2</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-2 overflow-hidden relative">
+<span class="font-bold text-blue-700 dark:text-blue-400">3</span>
+<div class="mt-1 text-[10px] xl:text-xs bg-blue-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block">
                   Drupka Tsheshi
                 </div>
-                <div
-                  class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-blue-500 mx-auto"
-                ></div>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">4</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">5</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">6</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">7</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">8</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border-2 border-red-500 bg-red-50 dark:bg-red-900/20 p-2 overflow-hidden relative"
-              >
-                <span class="font-bold text-red-700 dark:text-red-400">9</span>
-                <div
-                  class="mt-1 text-[10px] xl:text-xs bg-red-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block"
-                >
+<div class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-blue-500 mx-auto"></div>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">4</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">5</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">6</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">7</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">8</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-red-500 bg-red-50 dark:bg-red-900/20 p-2 overflow-hidden relative">
+<span class="font-bold text-red-700 dark:text-red-400">9</span>
+<div class="mt-1 text-[10px] xl:text-xs bg-red-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block">
                   Pang Lhabsol
                 </div>
-                <div
-                  class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-red-500 mx-auto"
-                ></div>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">10</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">11</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">12</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">13</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">14</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border-2 border-amber-500 bg-amber-50 dark:bg-amber-900/20 p-2 overflow-hidden relative"
-              >
-                <span class="font-bold text-amber-700 dark:text-amber-400"
-                  >15</span
-                >
-                <div
-                  class="mt-1 text-[10px] xl:text-xs bg-amber-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block"
-                >
+<div class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-red-500 mx-auto"></div>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">10</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">11</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">12</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">13</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">14</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-amber-500 bg-amber-50 dark:bg-amber-900/20 p-2 overflow-hidden relative">
+<span class="font-bold text-amber-700 dark:text-amber-400">15</span>
+<div class="mt-1 text-[10px] xl:text-xs bg-amber-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block">
                   Saga Dawa
                 </div>
-                <div
-                  class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-amber-500 mx-auto"
-                ></div>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">16</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">17</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">18</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">19</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">20</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">21</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 p-2 overflow-hidden relative"
-              >
-                <span class="font-bold text-emerald-700 dark:text-emerald-400"
-                  >22</span
-                >
-                <div
-                  class="mt-1 text-[10px] xl:text-xs bg-emerald-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block"
-                >
+<div class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-amber-500 mx-auto"></div>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">16</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">17</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">18</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">19</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">20</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">21</span>
+</div>
+<div class="aspect-square rounded-lg border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 p-2 overflow-hidden relative">
+<span class="font-bold text-emerald-700 dark:text-emerald-400">22</span>
+<div class="mt-1 text-[10px] xl:text-xs bg-emerald-500 text-white rounded px-1.5 py-0.5 font-semibold cursor-pointer truncate hidden md:block">
                   Lhabab Duchen
                 </div>
-                <div
-                  class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-emerald-500 mx-auto"
-                ></div>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">23</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">24</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">25</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">26</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">27</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">28</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">29</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2"
-              >
-                <span class="font-bold">30</span>
-              </div>
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-              <div
-                class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="festivals" class="py-20 bg-slate-50 dark:bg-slate-900">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">
+<div class="absolute bottom-2 left-2 right-2 md:hidden w-2 h-2 rounded-full bg-emerald-500 mx-auto"></div>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">23</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">24</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">25</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">26</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">27</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">28</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">29</span>
+</div>
+<div class="aspect-square rounded-lg border border-gray-200 dark:border-slate-600 p-2">
+<span class="font-bold">30</span>
+</div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-slate-800 opacity-50 p-2"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-slate-50 dark:bg-slate-900 py-24" id="festivals">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-12 dark:text-white">
             Upcoming Buddhist Festivals
           </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
-            <div
-              class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
-            >
-              <h3
-                class="text-2xl font-semibold mb-3 text-red-600 dark:text-red-500"
-              >
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+<div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+<h3 class="text-2xl font-semibold mb-3 text-primary dark:text-primary">
                 Losar Festival
               </h3>
-              <p class="font-medium text-gray-700 dark:text-slate-300 mb-4">
+<p class="font-medium text-gray-700 dark:text-slate-300 mb-4 leading-relaxed tracking-wide">
                 February / March
               </p>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 Marking the Tibetan New Year, Losar is a vibrant festival
                 celebrated with immense fervor, symbolizing a farewell to the
                 old year and a welcoming of the new with hope and purity.
               </p>
-            </div>
-            <div
-              class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
-            >
-              <h3
-                class="text-2xl font-semibold mb-3 text-amber-600 dark:text-amber-500"
-              >
+</div>
+<div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+<h3 class="text-2xl font-semibold mb-3 text-primary dark:text-primary">
                 Saga Dawa
               </h3>
-              <p class="font-medium text-gray-700 dark:text-slate-300 mb-4">
+<p class="font-medium text-gray-700 dark:text-slate-300 mb-4 leading-relaxed tracking-wide">
                 May / June
               </p>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 This is the most sacred Buddhist festival, commemorating the
                 birth, enlightenment, and passing (parinirvana) of Lord Buddha
                 through grand processions and acts of kindness.
               </p>
-            </div>
-            <div
-              class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
-            >
-              <h3
-                class="text-2xl font-semibold mb-3 text-blue-600 dark:text-blue-500"
-              >
+</div>
+<div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+<h3 class="text-2xl font-semibold mb-3 text-primary dark:text-primary">
                 Drupka Tsheshi
               </h3>
-              <p class="font-medium text-gray-700 dark:text-slate-300 mb-4">
+<p class="font-medium text-gray-700 dark:text-slate-300 mb-4 leading-relaxed tracking-wide">
                 July / August
               </p>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 This festival celebrates the Buddha's first sermon on the Four
                 Noble Truths at the deer park in Sarnath. It is observed with
                 prayers and yak races at the revered Muguthang monastery.
               </p>
-            </div>
-            <div
-              class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300"
-            >
-              <h3
-                class="text-2xl font-semibold mb-3 text-emerald-600 dark:text-emerald-500"
-              >
+</div>
+<div class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+<h3 class="text-2xl font-semibold mb-3 text-primary dark:text-primary">
                 Lhabab Duchen
               </h3>
-              <p class="font-medium text-gray-700 dark:text-slate-300 mb-4">
+<p class="font-medium text-gray-700 dark:text-slate-300 mb-4 leading-relaxed tracking-wide">
                 October / November
               </p>
-              <p class="text-gray-600 dark:text-slate-400">
+<p class="text-gray-600 dark:text-slate-400 leading-relaxed tracking-wide">
                 One of the four great Buddhist festivals, it marks the
                 anniversary of the Buddha's descent from the Heaven of
                 Thirty-Three where he had been teaching the Dharma to his
                 mother.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="py-20 bg-white dark:bg-slate-800">
-        <div class="container mx-auto px-6 text-center">
-          <h2
-            class="text-3xl md:text-4xl font-bold text-center mb-6 dark:text-white"
-          >
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-800 py-24" id="experience">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-3xl md:text-4xl font-bold text-center mb-6 dark:text-white">
             An All-Round Spiritual Experience
           </h2>
-          <p
-            class="max-w-3xl mx-auto text-gray-600 dark:text-slate-400 mb-12 text-lg"
-          >
-            Monastery360 is more than a website; it's a portal to the heart of
+<p class="max-w-3xl mx-auto text-gray-600 dark:text-slate-400 mb-12 text-lg leading-relaxed tracking-wide">
+            Kuzu Sikkim is more than a website; it's a portal to the heart of
             Sikkim's spiritual heritage. Immerse yourself in a complete journey
             that touches every sense and enlightens the mind.
           </p>
-
-          <div class="max-w-6xl mx-auto my-12">
-            <div class="rounded-xl shadow-2xl overflow-hidden">
-              <video
-                class="w-full max-h-[400px] object-cover"
-                src="Gallery/Videos/allround experience.mp4"
-                autoplay
-                loop
-                muted
-                playsinline
-              >
+<div class="max-w-6xl mx-auto my-12">
+<div class="rounded-xl shadow-2xl overflow-hidden">
+<video autoplay="" class="w-full max-h-[400px] object-cover" loop="" muted="" playsinline="" src="Gallery/Videos/allround experience.mp4">
                 Your browser does not support the video tag.
               </video>
-            </div>
-          </div>
-
-          <div
-            class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-4xl mx-auto mb-12"
-          >
-            <div class="text-center">
-              <div
-                class="bg-red-100 text-red-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-red-500/10 dark:text-red-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold dark:text-white">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-4xl mx-auto mb-12">
+<div class="text-center">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold dark:text-white">
                 Visual Splendor
               </h3>
-              <p class="text-gray-600 dark:text-slate-400 mt-2">
+<p class="text-gray-600 dark:text-slate-400 mt-2 leading-relaxed tracking-wide">
                 Explore every corner with 360° tours, high-resolution galleries,
                 and videos.
               </p>
-            </div>
-            <div class="text-center">
-              <div
-                class="bg-amber-100 text-amber-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-amber-500/10 dark:text-amber-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.636 5.636a9 9 0 0112.728 0m12.728 0l-2.828 2.828"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold dark:text-white">
+</div>
+<div class="text-center">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold dark:text-white">
                 Spiritual Serenity
               </h3>
-              <p class="text-gray-600 dark:text-slate-400 mt-2">
+<p class="text-gray-600 dark:text-slate-400 mt-2 leading-relaxed tracking-wide">
                 Listen to authentic monk prayers and watch sacred chanting
                 ceremonies.
               </p>
-            </div>
-            <div class="text-center">
-              <div
-                class="bg-emerald-100 text-emerald-600 rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-emerald-500/10 dark:text-emerald-400"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-10 w-10"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-              </div>
-              <h3 class="text-xl font-semibold dark:text-white">
+</div>
+<div class="text-center">
+<div class="bg-primary-container/20 text-primary rounded-full h-20 w-20 flex items-center justify-center mx-auto mb-4 dark:bg-primary-container/10 dark:text-primary">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-xl font-semibold dark:text-white">
                 Cultural Depth
               </h3>
-              <p class="text-gray-600 dark:text-slate-400 mt-2">
+<p class="text-gray-600 dark:text-slate-400 mt-2 leading-relaxed tracking-wide">
                 Understand the heritage through digital archives and festival
                 guides.
               </p>
-            </div>
-          </div>
-          <a
-            href="#tours"
-            class="btn-primary text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg w-full max-w-[250px] mx-auto block"
-          >
+</div>
+</div>
+<a class="btn-primary text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg w-full max-w-[250px] mx-auto block" href="#tours">
             Begin Your Digital Pilgrimage
           </a>
-        </div>
-      </section>
-
-      <section id="visitor-info" class="py-20 bg-slate-50 dark:bg-slate-900">
-        <div class="container mx-auto px-6">
-          <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">
+</div>
+</section>
+<section class="bg-slate-50 dark:bg-slate-900 py-24" id="visitor-info">
+<div class="container mx-auto px-6">
+<h2 class="text-3xl font-bold text-center mb-12 dark:text-white">
             Plan Your Visit
           </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div>
-              <h3 class="text-2xl font-semibold mb-4 dark:text-white">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+<div>
+<h3 class="text-2xl font-semibold mb-4 dark:text-white">
                 Best Time to Visit
               </h3>
-              <div class="space-y-4">
-                <p class="dark:text-slate-400">
-                  <strong class="text-emerald-600 dark:text-emerald-500"
-                    >Spring (March to May):</strong
-                  >
+<div class="space-y-4">
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">Spring (March to May):</strong>
                   Pleasant weather with clear views of the Himalayas.
                   Rhododendrons are in full bloom, making it a picturesque time
                   to travel.
                 </p>
-                <p class="dark:text-slate-400">
-                  <strong class="text-amber-600 dark:text-amber-500"
-                    >Autumn (October to December):</strong
-                  >
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">Autumn (October to December):</strong>
                   Crisp, clear skies after the monsoon, offering the best
                   mountain views. Ideal for trekking and photography.
                 </p>
-                <p class="dark:text-slate-400">
-                  <strong class="text-gray-600 dark:text-slate-400"
-                    >Monsoon season (June to September):</strong
-                  >
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">Monsoon season (June to September):</strong>
                   Generally avoided due to heavy rainfall and potential
                   landslides.
                 </p>
-              </div>
-            </div>
-            <div>
-              <h3 class="text-2xl font-semibold mb-4 dark:text-white">
+</div>
+</div>
+<div>
+<h3 class="text-2xl font-semibold mb-4 dark:text-white">
                 Getting There Safely
               </h3>
-              <div class="space-y-4">
-                <p class="dark:text-slate-400">
-                  <strong class="text-sky-600 dark:text-sky-500"
-                    >By Air:</strong
-                  >
+<div class="space-y-4">
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">By Air:</strong>
                   The nearest major airport is Bagdogra (IXB) in West Bengal.
                   From there, it's a 4-5 hour scenic drive to Gangtok. Pakyong
                   Airport (PYG) in Sikkim has limited connectivity.
                 </p>
-                <p class="dark:text-slate-400">
-                  <strong class="text-sky-600 dark:text-sky-500"
-                    >By Road:</strong
-                  >
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">By Road:</strong>
                   Roads from Siliguri/Bagdogra are the primary entry point.
                   Always travel during the day and hire experienced local
                   drivers who are familiar with mountain terrain. Check road
                   conditions before travel, especially during monsoon.
                 </p>
-                <p class="dark:text-slate-400">
-                  <strong class="text-red-600 dark:text-red-500 font-semibold"
-                    >Permits:</strong
-                  >
+<p class="dark:text-slate-400 leading-relaxed tracking-wide">
+<strong class="text-primary dark:text-primary font-bold">Permits:</strong>
                   An Inner Line Permit (ILP) is required for most international
                   tourists. Ensure you have all necessary documents ready.
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div id="lightbox-modal" class="lightbox">
-        <span id="lightbox-close-btn" class="lightbox-close">×</span
-        ><img class="lightbox-content" id="lightbox-img" />
-        <div id="lightbox-caption-text" class="lightbox-caption"></div>
-      </div>
-      <div id="tour-modal" class="lightbox">
-        <span id="tour-close-btn" class="lightbox-close">×</span>
-        <div class="w-full h-full p-4 md:p-12">
-          <iframe
-            id="tour-iframe"
-            class="w-full h-full border-0 rounded-lg"
-            src=""
-            allowfullscreen=""
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </main>
-
-    <footer id="contact" class="relative bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 text-white dark:from-slate-800 dark:via-slate-900 dark:to-slate-700 overflow-hidden">
-      <!-- Background Pattern -->
-      <div class="absolute inset-0 opacity-5">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_70%)]"></div>
-      </div>
-      
-      <div class="relative mx-auto max-w-7xl px-6 py-8">
-        <!-- Main Content -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-          <!-- Brand Section -->
-          <div class="md:col-span-2 lg:col-span-1">
-            <div class="flex items-center space-x-2 mb-3">
-              <img src="src/logo.png" alt="M360 logo" class="w-8 h-8 rounded-lg shadow-lg">
-              <div>
-                <h3 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-                  <a href="index.html" class="hover:from-blue-200 hover:to-purple-200 transition-all duration-300">Monastery360</a>
-                </h3>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Digital Heritage</p>
-              </div>
-            </div>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">
-              Preserving Sikkim's spiritual heritage through immersive digital experiences.
-            </p>
-            
-            <!-- Social Links -->
-            <div class="flex space-x-2">
-              <a href="https://facebook.com" target="_blank" class="w-8 h-8 bg-blue-600/20 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all duration-300 group">
-                <i class="fa-brands fa-facebook-f text-blue-400 group-hover:text-white text-sm"></i>
-              </a>
-              <a href="https://instagram.com" target="_blank" class="w-8 h-8 bg-pink-600/20 rounded-lg flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-600 transition-all duration-300 group">
-                <i class="fa-brands fa-instagram text-pink-400 group-hover:text-white text-sm"></i>
-              </a>
-              <a href="https://x.com" target="_blank" class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-all duration-300 group">
-                <i class="fa-brands fa-x-twitter text-gray-400 group-hover:text-white text-sm"></i>
-              </a>
-              <a href="https://github.com/Sougata2006/SIH-Demo-2" target="_blank" class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-800 transition-all duration-300 group">
-                <i class="fa-brands fa-github text-gray-400 group-hover:text-white text-sm"></i>
-              </a>
-            </div>
-          </div>
-
-          <!-- Navigation Links -->
-          <div>
-            <h4 class="text-base font-semibold mb-3 text-white">Explore</h4>
-            <nav class="space-y-2">
-              <a href="index.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
-                <i class="fa-solid fa-house text-blue-400 group-hover:text-blue-300 text-xs"></i>
-                <span>Home</span>
-              </a>
-              <a href="monasteries.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
-                <i class="fa-solid fa-landmark text-yellow-400 group-hover:text-yellow-300 text-xs"></i>
-                <span>Monasteries</span>
-              </a>
-              <a href="galary.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
-                <i class="fa-solid fa-image text-green-400 group-hover:text-green-300 text-xs"></i>
-                <span>Gallery</span>
-              </a>
-              <a href="tourbooking.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
-                <i class="fa-solid fa-ticket text-purple-400 group-hover:text-purple-300 text-xs"></i>
-                <span>Book Tour</span>
-              </a>
-              <a href="donation.html" class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm">
-                <i class="fa-solid fa-hand-holding-heart text-red-400 group-hover:text-red-300 text-xs"></i>
-                <span>Donate</span>
-              </a>
-            </nav>
-          </div>
-
-          <!-- Quick Info -->
-          <div>
-            <h4 class="text-base font-semibold mb-3 text-white">Features</h4>
-            <div class="space-y-2">
-              <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-clock text-blue-400 text-xs"></i>
-                <span>24/7 Access</span>
-              </div>
-              <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-globe text-green-400 text-xs"></i>
-                <span>Worldwide</span>
-              </div>
-              <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-shield-halved text-purple-400 text-xs"></i>
-                <span>Heritage Preservation</span>
-              </div>
-              <div class="flex items-center space-x-2 text-gray-400 text-sm">
-                <i class="fa-solid fa-mobile-screen text-yellow-400 text-xs"></i>
-                <span>Mobile Optimized</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contact Info -->
-          <div>
-            <h4 class="text-base font-semibold mb-3 text-white">Contact</h4>
-            <div class="space-y-2">
-              <a href="mailto:Monastery360@email.com" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
-                <div class="w-6 h-6 bg-blue-600/20 rounded flex items-center justify-center group-hover:bg-blue-600/40">
-                  <i class="fa-solid fa-envelope text-blue-400 text-xs"></i>
-                </div>
-                <span>Email Us</span>
-              </a>
-              <a href="tel:+12345678900" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
-                <div class="w-6 h-6 bg-green-600/20 rounded flex items-center justify-center group-hover:bg-green-600/40">
-                  <i class="fa-solid fa-phone text-green-400 text-xs"></i>
-                </div>
-                <span>+12345678900</span>
-              </a>
-              <a href="https://www.google.com/maps/place/India" target="_blank" class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm">
-                <div class="w-6 h-6 bg-red-600/20 rounded flex items-center justify-center group-hover:bg-red-600/40">
-                  <i class="fa-solid fa-location-dot text-red-400 text-xs"></i>
-                </div>
-                <span>Sikkim, India</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Bar -->
-        <div class="border-t border-gray-700/50 pt-4">
-          <div class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
-            <div class="text-gray-400 text-xs text-center md:text-left">
-              <span>&copy; <span id="currentYear"></span> 2025 Monastery360. All rights reserved.</span>
-            </div>
-            <div class="flex items-center space-x-4 text-xs">
-              <a href="license.html" class="text-gray-400 hover:text-white transition-colors duration-300">License</a>
-              <a href="term.html" class="text-gray-400 hover:text-white transition-colors duration-300">Terms</a>
-              <span class="text-gray-600">•</span>
-              <span class="text-gray-500">Made with ❤️</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <script src="main.js"></script>
-
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="lightbox" id="lightbox-modal">
+<span class="lightbox-close" id="lightbox-close-btn">×</span><img class="lightbox-content" id="lightbox-img">
+<div class="lightbox-caption" id="lightbox-caption-text"></div>
+</div>
+<div class="lightbox" id="tour-modal">
+<span class="lightbox-close" id="tour-close-btn">×</span>
+<div class="w-full h-full p-4 md:p-12">
+<iframe allowfullscreen="" class="w-full h-full border-0 rounded-lg" id="tour-iframe" loading="lazy" src=""></iframe>
+</div>
+</div>
+</main>
+<footer class="relative bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 text-white dark:from-slate-800 dark:via-slate-900 dark:to-slate-700 overflow-hidden" id="contact">
+<!-- Background Pattern -->
+<div class="absolute inset-0 opacity-5">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_70%)]"></div>
+</div>
+<div class="relative mx-auto max-w-7xl px-6 py-8">
+<!-- Main Content -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<!-- Brand Section -->
+<div class="md:col-span-2 lg:col-span-1">
+<div class="flex items-center space-x-2 mb-3">
+<img alt="Kuzu Sikkim logo" class="w-8 h-8 rounded-lg shadow-lg object-contain" src="src/logo.png">
+<div>
+<h3 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+<a class="hover:from-blue-200 hover:to-purple-200 transition-all duration-300" href="index.html">Kuzu Sikkim</a>
+</h3>
+<p class="text-xs text-primary uppercase tracking-wide">Digital Heritage &amp; 3D</p>
+</div>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed mb-4">COme and immerse in the feel.</p>
+<!-- Social Links -->
+<div class="flex space-x-2">
+<a class="w-8 h-8 bg-blue-600/20 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all duration-300 group" href="https://facebook.com" target="_blank">
+<i class="fa-brands fa-facebook-f text-blue-400 group-hover:text-white text-sm"></i>
+</a>
+<a class="w-8 h-8 bg-pink-600/20 rounded-lg flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-600 transition-all duration-300 group" href="https://instagram.com" target="_blank">
+<i class="fa-brands fa-instagram text-pink-400 group-hover:text-white text-sm"></i>
+</a>
+<a class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-all duration-300 group" href="https://x.com" target="_blank">
+<i class="fa-brands fa-x-twitter text-gray-400 group-hover:text-white text-sm"></i>
+</a>
+<a class="w-8 h-8 bg-gray-600/20 rounded-lg flex items-center justify-center hover:bg-gray-800 transition-all duration-300 group" href="https://github.com/Sougata2006/Monastery-360" target="_blank">
+<i class="fa-brands fa-github text-gray-400 group-hover:text-white text-sm"></i>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<div>
+<h4 class="text-base font-semibold mb-3 text-white">Explore</h4>
+<nav class="space-y-2">
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm" href="index.html">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Home</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm" href="monasteries.html">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Monasteries</span>
+</a>
+<a class="text-xs text-primary uppercase tracking-wide" href="3D%20TOUR/INDEX.HTML" onclick="handle3DModelsClick(event)">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">View 3D Models ↗</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm" href="galary.html">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Gallery</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm" href="tourbooking.html">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Book Tour</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-300 group text-sm" href="donation.html">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Donate</span>
+</a>
+</nav>
+</div>
+<!-- Quick Info -->
+<div>
+<h4 class="text-base font-semibold mb-3 text-white">Features</h4>
+<div class="space-y-2">
+<div class="flex items-center space-x-2 text-gray-400 text-sm">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">3D Architectural Models</span>
+</div>
+<div class="flex items-center space-x-2 text-gray-400 text-sm">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">360° Virtual Tours</span>
+</div>
+<div class="flex items-center space-x-2 text-gray-400 text-sm">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Cultural Archives</span>
+</div>
+<div class="flex items-center space-x-2 text-gray-400 text-sm">
+<i class="fa-solid text-primary text-xs"></i>
+<span class="">Heritage Preservation</span>
+</div>
+</div>
+</div>
+<!-- Contact Info -->
+<div>
+<h4 class="text-base font-semibold mb-3 text-white">Contact</h4>
+<div class="space-y-2">
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm" href="mailto:contact@kuzusikkim.org">
+<div class="w-6 h-6 bg-blue-600/20 rounded flex items-center justify-center group-hover:bg-blue-600/40">
+<i class="fa-solid text-primary text-xs"></i>
+</div>
+<span class="">contact@kuzusikkim.org</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm" href="tel:+919876543210">
+<div class="w-6 h-6 bg-green-600/20 rounded flex items-center justify-center group-hover:bg-green-600/40">
+<i class="fa-solid text-primary text-xs"></i>
+</div>
+<span class="">+91 8830070633</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-300 group text-sm" href="https://www.google.com/maps/place/Sikkim" target="_blank">
+<div class="w-6 h-6 bg-red-600/20 rounded flex items-center justify-center group-hover:bg-red-600/40">
+<i class="fa-solid text-primary text-xs"></i>
+</div>
+<span class="">Gangtok, Sikkim, India</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="border-t border-gray-700/50 pt-4">
+<div class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+<div class="text-gray-400 text-xs text-center md:text-left">
+<span class="">© <span id="currentYear"></span> 2026 Kuzu Sikkim. All rights reserved.</span>
+</div>
+<div class="flex items-center space-x-4 text-xs">
+<a class="text-gray-400 hover:text-white transition-colors duration-300" href="license.html">License</a>
+<a class="text-gray-400 hover:text-white transition-colors duration-300" href="term.html">Terms</a>
+<span class="text-gray-600">•</span>
+<span class="text-gray-500">With &nbsp;❤️ By Orka</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script src="main.js"></script>
+<script src="theme.js?v=2.1"></script>
 <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
-<script src="https://files.bpcontent.cloud/2025/09/02/12/20250902123537-OK2N4Q6I.js" defer></script>
-    
-  </body>
-</html>
+<script defer="" src="https://files.bpcontent.cloud/2025/09/02/12/20250902123537-OK2N4Q6I.js"></script>
+
+</body></html>

@@ -1,8 +1,8 @@
-// Theme Toggle JavaScript for Monastery360
+// Theme Toggle JavaScript for Kuzu Sikkim
 
 class ThemeManager {
     constructor() {
-        this.currentTheme = this.getStoredTheme() || this.getSystemTheme();
+        this.currentTheme = this.getStoredTheme() || 'dark';
         this.init();
     }
 
@@ -14,7 +14,8 @@ class ThemeManager {
 
     getStoredTheme() {
         // Try multiple keys for backward compatibility
-        return localStorage.getItem('color-theme') || 
+        return localStorage.getItem('kuzu-sikkim-theme') ||
+               localStorage.getItem('color-theme') || 
                localStorage.getItem('monastery360-theme') || 
                localStorage.getItem('theme');
     }
@@ -35,6 +36,7 @@ class ThemeManager {
         }
         
         // Store with all possible keys for consistency across all pages
+        localStorage.setItem('kuzu-sikkim-theme', theme);
         localStorage.setItem('color-theme', theme);
         localStorage.setItem('monastery360-theme', theme);
         localStorage.setItem('theme', theme);
