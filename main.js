@@ -15,6 +15,18 @@ window.handle3DModelsClick = function(e) {
     window.open(targetUrl, '_blank', 'noopener,noreferrer');
 };
 
+// Global configuration for Monastery AI Assistant portal
+window.MONASTERY_AI_URL = localStorage.getItem('kuzu-monastery-ai-url') || 'https://monastery-ai.vercel.app/';
+
+// Helper function to handle redirection to Monastery AI Assistant website
+window.handleMonasteryAIClick = function(e) {
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+    const targetUrl = window.MONASTERY_AI_URL || 'https://monastery-ai.vercel.app/';
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+};
+
 // ========================
 // Theme Management System
 // ========================
